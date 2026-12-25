@@ -1,16 +1,17 @@
 # An embarrassment of pandas
 
-A playful website about giant pandas, with a heap of fluffy cartoon ones to poke, drag and throw. An "embarrassment" is a word for a group of pandas.
+A playful website about giant pandas, with a heap of fluffy cartoon ones to poke, cuddle, feed and throw. An "embarrassment" is a word for a group of pandas.
 
-![The first screen: a heap of cartoon pandas between stands of bamboo, one of them hiding its face after being poked](screenshot.jpg)
+![The first screen: a heap of cartoon pandas between stands of bamboo, one of them hiding its face after being poked and a butterfly on the title](screenshot.jpg)
 
 ## What's on it
 
-- **The pile.** Poke a panda and it hides its face. Drag and throw them, drop in more, or shake the whole heap. In dark mode they are asleep under a moon.
+- **The pile.** Poke a panda and it hides its face. Press and hold one for a cuddle, feed them, drag and throw them, drop in more, or shake the whole heap. Bedtime puts everyone to sleep under a moon.
 - **Six true facts**, each drawn as a scene.
-- **A growth slider** that takes a cub from the size of a stick of butter to a 100 kg adult.
-- **A panda maker.** Choose a mood, a hat, something to hold and a color, name your panda, then throw it on the pile or save it as a picture.
-- **Links to real panda cams** at two zoos.
+- **Hide and seek** with eight pandas in a kitchen, none of them any good at it.
+- **A growth slider** that takes a cub from the size of a stick of butter to a 100 kg adult, with a family of pandas that walks along as you scroll.
+- **A panda maker** with 12 moods, 11 hats, 11 things to hold and 6 colors. Name your panda, then throw it on the pile or save it as a picture.
+- **Links to real panda cams** at two zoos, above one enormous panda with a nose to boop.
 
 ## Run it
 
