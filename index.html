@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Embarrassment of pandas</title>
-<meta name="claude:search" content="A playful illustrated website about giant pandas. A heap of fluffy cartoon pandas fills the first screen; you poke them, pick them up and throw them. Below are six true panda facts drawn as scenes, a slider that grows a newborn cub into an adult, and a panda maker that drops your own panda on the pile. Pink sky, bamboo green, black and white plush drawings. Also called: panda pile, panda toy, build a panda.">
+<meta name="claude:search" content="A playful illustrated website about giant pandas. A heap of fluffy cartoon pandas fills the first screen; you poke them, pick them up and throw them. Below are six true panda facts drawn as scenes, a slider that grows a newborn cub into an adult, and a panda maker that drops your own panda on the pile. Lavender sky, bamboo green, black and white plush drawings. Also called: panda pile, panda toy, build a panda.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A pile of cartoon pandas to poke and throw, six true facts, and a panda maker.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%232d2733'%3E%3Ccircle cx='13' cy='15' r='10'/%3E%3Ccircle cx='51' cy='15' r='10'/%3E%3C/g%3E%3Cellipse cx='32' cy='35' rx='28' ry='24' fill='%23fffdfb'/%3E%3Cg fill='%232d2733'%3E%3Cellipse cx='19' cy='34' rx='7' ry='9' transform='rotate(30 19 34)'/%3E%3Cellipse cx='45' cy='34' rx='7' ry='9' transform='rotate(-30 45 34)'/%3E%3Cellipse cx='32' cy='42' rx='4' ry='3'/%3E%3C/g%3E%3C/svg%3E">
@@ -11,16 +11,16 @@
 <style>
 :root{
   color-scheme:light dark;
-  --sky:light-dark(#ffafc0,#3d1631); --sky2:light-dark(#ffe0d6,#8a3a5c); --sun:light-dark(#fff4dd,#ffe6cc);
-  --hill1:light-dark(#ffc0c6,#74304f); --hill1b:light-dark(#fbb0bb,#692a48);
-  --hill2:light-dark(#f7a0b0,#5f2543); --hill2b:light-dark(#ee8ea2,#55203c);
+  --sky:light-dark(#c9b1ff,#21153f); --sky2:light-dark(#f3e6ff,#61409a); --sun:light-dark(#fff4dd,#ffe6cc);
+  --hill1:light-dark(#dcc9ff,#513689); --hill1b:light-dark(#cfb8fb,#472e7b);
+  --hill2:light-dark(#bfa0f5,#3f286f); --hill2b:light-dark(#ae8bec,#372262);
   --hill3:light-dark(#b9d6a4,#3b4a48); --cane1:light-dark(#9ccf96,#35594f); --cane2:light-dark(#5fb47a,#1f5f4d);
-  --ink:light-dark(#2d2733,#ffe9ee); --hot:light-dark(#d92555,#ff5f88); --hotink:light-dark(#fff,#2b0d1e);
+  --ink:light-dark(#2d2733,#f1eaff); --hot:light-dark(#7a3bdc,#b593ff); --hotink:light-dark(#fff,#1d1038);
   --green:light-dark(#1f7a58,#0f4437); --green2:light-dark(#176549,#0b362c); --grass:light-dark(#86cc70,#2f7a56);
-  --blush1:light-dark(#ffc4cf,#4d1d39); --paper:light-dark(#fffaf6,#2b0f22); --line:light-dark(#2d273326,#ffe9ee33);
+  --lilac:light-dark(#dccaff,#3b2670); --paper:light-dark(#fbf8ff,#1b1136); --line:light-dark(#2d273326,#f1eaff33);
   /* the pandas themselves */
-  --fur:light-dark(#fffdfb,#f6ecf0); --shade:light-dark(#f3dfe6,#d6bfce); --blk:light-dark(#2d2733,#211a29); --deep:#16111b; --rim:light-dark(#574c63,#5f5270);
-  --pad:#ff9db0; --blush:#ff7f9b; --leaf:light-dark(#7cc46b,#6fb565); --bam:light-dark(#3f9d5d,#35885a); --bam2:#1f7350; --bark:#a0604a; --bark2:#7f4638;
+  --fur:light-dark(#fffdfb,#f2edfb); --shade:light-dark(#e7def6,#c6b8e0); --blk:light-dark(#2d2733,#211a29); --deep:#16111b; --rim:light-dark(#574c63,#5f5270);
+  --pad:#d3a4fb; --blush:#c878f5; --leaf:light-dark(#7cc46b,#6fb565); --bam:light-dark(#3f9d5d,#35885a); --bam2:#1f7350; --bark:#a0604a; --bark2:#7f4638;
   --fat:"Bagel Fat One","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,10 +32,10 @@ h2{font-size:clamp(34px,6.2vw,60px)}h3{font-size:clamp(25px,2.5vw,32px);line-hei
 p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
 svg{display:block;overflow:visible}
 .pad{padding-inline:max(5vw,16px)}.mid{max-width:1240px;margin-inline:auto}
-button{font:inherit;font-weight:700;line-height:1.2;min-height:50px;padding:12px 24px;border:0;border-radius:99px;background:var(--ink);color:light-dark(#fff,#2b0f22);cursor:pointer;transition:transform .15s}
+button{font:inherit;font-weight:700;line-height:1.2;min-height:50px;padding:12px 24px;border:0;border-radius:99px;background:var(--ink);color:light-dark(#fff,#1d1038);cursor:pointer;transition:transform .15s}
 button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px) scale(.98)}
-button.soft{background:light-dark(#fff,#6b3957);color:var(--ink)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button.soft{background:light-dark(#fff,#7252c2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}.real :focus-visible,footer :focus-visible{outline-color:#fff}.plate :focus-visible{outline-color:#7a3bdc}
 .sr,.key:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the pile */
@@ -72,15 +72,15 @@ article div{padding:clamp(24px,2.8vw,40px) clamp(16px,2.8vw,40px) 18px}article p
 article svg{width:100%;aspect-ratio:480/340;overflow:hidden}
 
 /* growing up */
-.grow{background:var(--blush1);padding-block:clamp(44px,6vw,88px) clamp(36px,5vw,72px)}
+.grow{background:var(--lilac);padding-block:clamp(44px,6vw,88px) clamp(36px,5vw,72px)}
 .grow .mid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 40px;align-items:end}
 .grow h2{align-self:start}#stage{grid-column:2;grid-row:1/3}
-#kg{display:block;font:400 clamp(60px,9vw,116px)/.95 var(--fat);color:light-dark(#c81e50,#ff8fab)}
+#kg{display:block;font:400 clamp(60px,9vw,116px)/.95 var(--fat);color:light-dark(#6a2ccc,#c5a6ff)}
 #lb{font-weight:700;font-size:20px}#what{margin-top:10px;font-size:clamp(17px,1.7vw,20px);min-height:4.8em}
 #stage{width:100%;height:auto}
 .dial{grid-column:1/-1;margin-top:6px}.dial label{font-weight:700}
 .ticks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-weight:700;font-size:clamp(13px,1.6vw,16px);line-height:1.2}
-.ticks span{padding:4px 2px}.ticks br{display:none}.ticks .now{color:light-dark(#a51040,#ff8fab)}
+.ticks span{padding:4px 2px}.ticks br{display:none}.ticks .now{color:light-dark(#5b21b6,#c5a6ff)}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;--th:64px;width:calc(100% - 100%/7 + var(--th));margin:8px auto 4px;height:62px;background:none;cursor:grab}
 input[type=range]:active{cursor:grabbing}
 input[type=range]::-webkit-slider-runnable-track{height:22px;border-radius:8px;background:linear-gradient(#a7dc8d 0 30%,#0000 30%),repeating-linear-gradient(90deg,#1f7350 0 5px,#3f9d5d 5px calc(100%/6 - .1px))}
@@ -100,12 +100,12 @@ input[type=range]::-moz-range-thumb{width:var(--th);height:calc(var(--th)*.94);b
 form{padding:clamp(36px,5vw,72px) max(4vw,16px);display:grid;gap:22px;align-content:center;max-width:760px}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.opts label{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px 9px;border-radius:16px;background:light-dark(#ffe3e8,#ffffff14);font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center}
+.opts label{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px 9px;border-radius:16px;background:light-dark(#ece2ff,#ffffff14);font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center}
 .opts svg{width:62px;height:54px}.opts input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .opts label:has(:checked){background:var(--pick);color:#2d2733;box-shadow:inset 0 0 0 4px var(--ink)}.opts label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:2px}
 .dots{display:flex;flex-wrap:wrap;gap:8px}.dots label{width:48px;height:48px;border-radius:50%;background:var(--d);position:relative;cursor:pointer}
 .dots input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.dots label:has(:checked){box-shadow:inset 0 0 0 4px var(--paper),0 0 0 3px var(--ink)}.dots label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:5px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .soft{background:light-dark(#ffe3e8,#ffffff1f)}.acts .go{background:var(--hot);color:var(--hotink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .soft{background:light-dark(#ece2ff,#ffffff1f)}.acts .go{background:var(--hot);color:var(--hotink)}
 
 /* real ones */
 .real{background:var(--green);color:#fff;padding-top:clamp(44px,6vw,88px)}
@@ -115,9 +115,9 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 .cam b{font:400 25px/1.12 var(--fat)}.cam span{font-size:16px}.cam u{font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
 .bar{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;align-items:center;font-weight:700}
 .bar i{display:flex;align-items:center;justify-content:flex-end;height:58px;border-radius:14px;padding-right:16px;font:400 30px/1 var(--fat);color:#2d2733;background:#a7dc8d}
-.bar i.up{background:#ffb3c4}
+.bar i.up{background:#cbb2ff}
 #peek{width:min(100%,760px);height:auto;margin:clamp(12px,3vw,40px) auto 0;position:relative;z-index:1}
-footer{background:light-dark(#2d2733,#1a0814);color:#ffe9ee;padding-block:64px 44px}
+footer{background:light-dark(#2d2733,#120a26);color:#f1eaff;padding-block:64px 44px}
 footer .mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px 56px}footer h2{font-size:30px}
 footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px}footer li a{display:inline-block;padding:5px 0}
 
@@ -155,11 +155,11 @@ footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px
 <section class="facts" id="incidents">
   <div class="pad"><div class="mid head"><h2>What they’re embarrassed about</h2><p>Six true things about giant pandas. We changed the names.</p></div></div>
   <div class="tiles">
-    <article style="--c:light-dark(#ff8ea6,#b23a5f);--t:light-dark(#2d2733,#fff)"><div><h3>Dumpling ate for 14 hours</h3><p>Pandas can spend up to 14 hours a day on bamboo, and they only digest about a fifth of it. You can guess where the rest goes.</p></div><svg data-scene="eat" viewBox="0 0 480 340" role="img" aria-label="A round panda chewing bamboo on top of a heap of bamboo"></svg></article>
+    <article style="--c:light-dark(#b592ff,#6d45c4);--t:light-dark(#2d2733,#fff)"><div><h3>Dumpling ate for 14 hours</h3><p>Pandas can spend up to 14 hours a day on bamboo, and they only digest about a fifth of it. You can guess where the rest goes.</p></div><svg data-scene="eat" viewBox="0 0 480 340" role="img" aria-label="A round panda chewing bamboo on top of a heap of bamboo"></svg></article>
     <article style="--c:light-dark(#b5df97,#2f7350);--t:light-dark(#2d2733,#fff)"><div><h3>Noodle did a handstand to pee</h3><p>Males back up a tree on their front paws so the scent lands as high as possible. A high mark suggests a very large panda.</p></div><svg data-scene="stand" viewBox="0 0 480 340" role="img" aria-label="A blushing panda upside down against a tree trunk"></svg></article>
-    <article style="--c:light-dark(#ffd3da,#6d2b4d);--t:var(--ink)"><div><h3>Mochi fell asleep up here</h3><p>Naps last two to four hours, in between meals. Any spot will do: the ground, a tree trunk, a branch that looked wide enough.</p></div><svg data-scene="nap" viewBox="0 0 480 340" role="img" aria-label="A panda asleep on a branch with its legs dangling"></svg></article>
+    <article style="--c:light-dark(#d4c0ff,#4a3088);--t:var(--ink)"><div><h3>Mochi fell asleep up here</h3><p>Naps last two to four hours, in between meals. Any spot will do: the ground, a tree trunk, a branch that looked wide enough.</p></div><svg data-scene="nap" viewBox="0 0 480 340" role="img" aria-label="A panda asleep on a branch with its legs dangling"></svg></article>
     <article style="--c:light-dark(#ffe9c9,#d8a05a);--t:#2d2733"><div><h3>Biscuit rolled in horse manure</h3><p>Wild pandas really do this when it’s cold. A 2020 study found compounds in fresh manure that seem to dull the chill.</p></div><svg data-scene="roll" viewBox="0 0 480 340" role="img" aria-label="A delighted, muddy panda on its back while a horse looks on"></svg></article>
-    <article style="--c:light-dark(#d42a5b,#a02650);--t:#fff"><div><h3>Bean said hello like a lamb</h3><p>No growling here. A friendly panda bleats, and it sounds like a lamb or a baby goat.</p></div><svg data-scene="bleat" viewBox="0 0 480 340" role="img" aria-label="A panda saying meh-eh to a puzzled sheep"></svg></article>
+    <article style="--c:light-dark(#6b2fd0,#5628ad);--t:#fff"><div><h3>Bean said hello like a lamb</h3><p>No growling here. A friendly panda bleats, and it sounds like a lamb or a baby goat.</p></div><svg data-scene="bleat" viewBox="0 0 480 340" role="img" aria-label="A panda saying meh-eh to a puzzled sheep"></svg></article>
     <article style="--c:light-dark(#14594a,#0c3a33);--t:#fff"><div><h3>Tofu skipped hibernation to go sledding</h3><p>Pandas stay up all winter. Two at the National Zoo in Washington were filmed sliding downhill and somersaulting in the snow.</p></div><svg data-scene="sled" viewBox="0 0 480 340" role="img" aria-label="A panda in a scarf sliding down a snowy hill on its stomach"></svg></article>
   </div>
 </section>
@@ -286,17 +286,17 @@ const eyes={
   open:(dx=0,dy=0)=>`<g class="peepers">${both(x=>`<g transform="translate(${x+dx} ${dy-27})"><circle r="12.8" fill="${INK}"/><path d="M-10 4.6a11 11 0 0 0 20 0a15 15 0 0 1-20 0z" fill="#9a6a54"/><circle cx="-3.6" cy="-4.4" r="5.1" fill="#fff"/><circle cx="5" cy="4.2" r="2.2" fill="#fff"/></g>`)}</g><g class="lids">${lids}</g>`,
   happy:()=>both(x=>line(`M${x-10.5}-22q10.5-15 21 0`,'#fff',4.8)), shut:()=>lids,
   wince:()=>line('M-45-35l16 9l-16 9M45-35l-16 9l16 9','#fff',4.8),
-  love:()=>both(x=>`<path transform="translate(${x} -27)" d="M0 12C-17 0-14-13-6-13Q-1-13 0-7Q1-13 6-13C14-13 17 0 0 12Z" fill="#ff5b82"/>`),
+  love:()=>both(x=>`<path transform="translate(${x} -27)" d="M0 12C-17 0-14-13-6-13Q-1-13 0-7Q1-13 6-13C14-13 17 0 0 12Z" fill="#d38cff"/>`),
   cross:()=>eyes.open(0,2)+line('M-52-46L-26-36M52-46L26-36','#fff',4.6)
 };
 const lip=line('M0-1v4M-12 2q6 9.5 12 1q6 8.5 12-1',INK,3.6);
 const mouths={
-  smile:lip, open:`<path d="M-14 3q14 5 28 0q-1 20-14 20t-14-20z" fill="${INK}"/><path d="M-8 16q8-8 16 0q-3 7-8 7t-8-7z" fill="#ff7d95"/>`,
-  o:oval(0,10,6.5,7.5,INK)+oval(0,13.4,3.8,3,'#ff7d95'), wobble:line('M0-1v4M-13 8q4.3-6 8.6 0t8.6 0t8.6 0',INK,3.6), flat:line('M0-1v4M-9 9q9-6 18 0',INK,3.6), munch:line('M0-1v4M-9 6q4 5 9 0q5 5 9 0',INK,3.6),
+  smile:lip, open:`<path d="M-14 3q14 5 28 0q-1 20-14 20t-14-20z" fill="${INK}"/><path d="M-8 16q8-8 16 0q-3 7-8 7t-8-7z" fill="#cf8cf5"/>`,
+  o:oval(0,10,6.5,7.5,INK)+oval(0,13.4,3.8,3,'#cf8cf5'), wobble:line('M0-1v4M-13 8q4.3-6 8.6 0t8.6 0t8.6 0',INK,3.6), flat:line('M0-1v4M-9 9q9-6 18 0',INK,3.6), munch:line('M0-1v4M-9 6q4 5 9 0q5 5 9 0',INK,3.6),
   drool:lip+'<path d="M10 7q7 8 4 14q-4 5-7 0q-1-6 3-14z" fill="#bfe6ef"/>',
-  bleat:`<path d="M-17 2q17 6 34 0q1 30-17 30t-17-30z" fill="${INK}"/><path d="M-10 24q10-12 20 0q-3 8-10 8t-10-8z" fill="#ff7d95"/>`
+  bleat:`<path d="M-17 2q17 6 34 0q1 30-17 30t-17-30z" fill="${INK}"/><path d="M-10 24q10-12 20 0q-3 8-10 8t-10-8z" fill="#cf8cf5"/>`
 };
-const cheeks=k=>[-63,63].map(x=>oval(x,9,15,9.5,'var(--blush)',0,`opacity="${k>1?.9:.6}"`)+(k>1?line(`M${x-8} 12l4-7M${x-1.5} 12l4-7M${x+5} 12l4-7`,'#d3325c',2.4):'')).join('');
+const cheeks=k=>[-63,63].map(x=>oval(x,9,15,9.5,'var(--blush)',0,`opacity="${k>1?.9:.6}"`)+(k>1?line(`M${x-8} 12l4-7M${x-1.5} 12l4-7M${x+5} 12l4-7`,'#8a35cf',2.4):'')).join('');
 const nose=`<path d="M-11-9q11-8 22 0q2 8-11 12q-13-4-11-12z" fill="${INK}"/>${oval(-4,-8.6,4,2,'#978ca1')}`;
 const MOODS={calm:[()=>eyes.open(),'smile',1],shy:[()=>eyes.open(4,4),'wobble',2],cheerful:[()=>eyes.open(),'open',1],sleepy:[eyes.shut,'drool',1],smitten:[eyes.love,'smile',2],grumpy:[eyes.cross,'flat',1],startled:[()=>eyes.open(),'o',1],delighted:[eyes.happy,'open',1],munching:[eyes.happy,'munch',1],mortified:[eyes.wince,'wobble',2],bleat:[eyes.happy,'bleat',1]};
 const face=m=>{const[e,mo,b]=MOODS[m];return use('patch')+use('patch',0,0,0,-1,1)+e()+cheeks(b)+nose+mouths[mo]};
@@ -323,7 +323,7 @@ const ARMS={rest:[-62,44,-90,62,-38,57],lap:[-62,44,-76,64,-24,56],up:[-60,48,-1
 const arms=k=>leg(ARMS[k],31)+leg(ARMS[k].map((v,i)=>i%2?v:-v),32);
 
 /* ---- whole pandas. All sit in the box -115 -128 230 247 ---- */
-function sit({mood='calm',hat='none',hold='none',arm,color='#e5305f'}={}){
+function sit({mood='calm',hat='none',hold='none',arm,color='#7a3bdc'}={}){
   const item=HOLDS[hold],k=arm||(item?'hug':'rest'),front=['up','cheek','hide','hug'].includes(k);
   return use('ear',-66,-80)+use('ear',66,-80,0,-1,1)+use('belly')+use('foot',-52,95,-16)+use('foot',52,95,16)+(front?'':arms(k))+use('head')+face(mood)+HATS[hat](color)+(item&&k=='hug'?item(color):'')+(front?arms(k):'');
 }
@@ -346,7 +346,7 @@ const SCENES={
     ${leg([330,196,384,232,374,284],12,46,42)}${heap(392,322,3,21,60)}${put(170,308,-16,1.25,use('foot'))}${put(310,308,16,1.25,use('foot'))}${put(240,120,-4,1.06,headOf('munching'))}
     ${leaves(104,214,[[118,.8],[160,.95],[205,.8]])}${stick(168,174,152,57.6)}${[[262,150],[276,142],[250,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="4" rx="2" fill="var(--bam)" transform="rotate(${x*7} ${x} ${y})"/>`).join('')}${leg([140,200,92,222,148,186],13,44,40)}`,
   stand:`<path d="M-10 316Q240 300 490 318V350H-10Z" fill="var(--bam)"/>${put(22,30,0,.915,`<path d="M328 34Q342 140 334 240T300 322H438Q408 270 408 200T414 34Z" fill="var(--bark)"/><path d="M380 34Q390 140 382 230T396 322H438Q408 270 408 200T414 34Z" fill="var(--bark2)"/>${oval(371,34,43,15,'#d99a72')}${oval(371,34,28,9,'#c07f58')}${oval(371,34,12,4,'#d99a72')}${line('M352 160q-4 26 0 60M348 256q-2 22-8 36M372 196q3 20 0 44','var(--bark2)',5)}
-    ${line('M362 160h22M364 128h22M358 74h30','#fff',5)}${line('M371 32V-22','#fff',5)}<path d="M371-24l42 14-42 15z" fill="#e5305f"/>
+    ${line('M362 160h22M364 128h22M358 74h30','#fff',5)}${line('M371 32V-22','#fff',5)}<path d="M371-24l42 14-42 15z" fill="#7a3bdc"/>
     ${leg([172,206,128,244,138,304],4,42,42)}${leg([256,206,300,244,290,304],5,42,42)}
     ${black(limb([190,98,192,36,316,58],48,40),6)}${black(ring(328,60,15,27),7)}${shape(fur(ring(194,72,16,15),4,8,7),FUR)}
     ${torso('stand','M214 230Q268 180 256 80H300V230Z',[[120,178],[160,172],[214,168],[268,172],[300,178],[300,240],[120,240]])}
@@ -360,11 +360,11 @@ const SCENES={
     ${mud(252,214,24,13,8)}${mud(290,254,17,12,-20)}${mud(228,268,20,11)}${mud(314,222,10,8)}${leg([132,226,110,176,126,126],7,42,40)}${black(limb([276,236,270,176,300,120],46,44),8)}${put(304,112,14,1,use('foot'))}${put(370,136,46,.94,use('foot'))}
     ${put(112,244,-64,.86,headOf('delighted'))}${mud(72,196,15,9,-40)}${mud(136,304,15,9,20)}${horse}`,
   bleat:`${put(150,214,-3,1.18,sit({mood:'bleat'}))}${sheep}<path d="M276 92l-22 26 46-16z" fill="#fff"/>${oval(276,56,92,43,'#fff')}<path d="M392 150l-12 28 36-24z" fill="#fff"/>${oval(408,128,58,32,'#fff')}${word(276,70,42,'#2d2733','Meh-eh')}${word(408,138,29,'#2d2733','Baa?')}`,
-  sled:`<path d="M-10 120Q140 170 260 230T490 330V350H-10Z" fill="#fff"/><path d="M-10 168Q140 212 250 262T440 350H-10Z" fill="#ffe3ea"/>${line('M-10 132Q80 160 150 196M-10 156Q60 176 120 204','#f7c6d2',7)}
+  sled:`<path d="M-10 120Q140 170 260 230T490 330V350H-10Z" fill="#fff"/><path d="M-10 168Q140 212 250 262T440 350H-10Z" fill="#ece2ff"/>${line('M-10 132Q80 160 150 196M-10 156Q60 176 120 204','#cfbdf2',7)}
     ${put(262,176,24,1,`${black(limb([-92,20,-132,14,-164,-8],40,38),5)}${black(limb([-96,36,-140,44,-176,34],40,38),6)}${torso('sled','M-130 80Q-20 70 40 20V90H-130Z',[[0,-70],[-8,-30],[-10,10],[0,50],[10,80],[90,80],[90,-70]])}
-      ${black(limb([40,34,100,52,150,40],42,40),7)}<path d="M20-24C-16-52-36-34-70-70L-88-50C-58-16-30-26-2 6Z" fill="#e5305f"/><path d="M-70-70L-88-50L-80-42L-60-62Z" fill="#ff9db0"/>${shape(fur(limb([4,-30,14,24,56,52],30,30),2,4,9),'#e5305f')}
+      ${black(limb([40,34,100,52,150,40],42,40),7)}<path d="M20-24C-16-52-36-34-70-70L-88-50C-58-16-30-26-2 6Z" fill="#8f5cf2"/><path d="M-70-70L-88-50L-80-42L-60-62Z" fill="#cbb2ff"/>${shape(fur(limb([4,-30,14,24,56,52],30,30),2,4,9),'#8f5cf2')}
       ${put(64,-28,-16,.92,headOf('delighted'))}${leg([6,46,60,74,120,66],8,42,40)}`)}
-    ${[[396,262,26],[430,240,18],[418,290,30],[452,276,20],[380,298,24],[460,222,9],[404,226,11],[440,206,7]].map(([x,y,r],i)=>shape(fur(ring(x,y,r,r*.9),3,i+3,8),i%2?'#ffe3ea':'#fff')).join('')}${[[40,40],[96,84],[150,30],[214,60],[330,36],[392,92],[446,44],[440,140],[300,92],[24,96]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${4+i%3*1.5}" fill="#fff"/>`).join('')}`
+    ${[[396,262,26],[430,240,18],[418,290,30],[452,276,20],[380,298,24],[460,222,9],[404,226,11],[440,206,7]].map(([x,y,r],i)=>shape(fur(ring(x,y,r,r*.9),3,i+3,8),i%2?'#ece2ff':'#fff')).join('')}${[[40,40],[96,84],[150,30],[214,60],[330,36],[392,92],[446,44],[440,140],[300,92],[24,96]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${4+i%3*1.5}" fill="#fff"/>`).join('')}`
 };
 for(const s of document.querySelectorAll('[data-scene]'))s.innerHTML=SCENES[s.dataset.scene];
 $('logo').innerHTML=headOf('calm');
@@ -392,8 +392,8 @@ function cane(x,y0,y1,w,c,c2,hi,seed,sprays=1){
 ------------------------------------------------------------------- */
 const hero=$('top'),pile=$('pile'),tag=$('tag'),slow=matchMedia('(prefers-reduced-motion: reduce)'),darkQ=matchMedia('(prefers-color-scheme: dark)');
 const NAMES='Dumpling Biscuit Noodle Mochi Tofu Bean Pudding Waffle Pickle Button Peanut Sesame Crumpet Nugget Pretzel Radish Truffle Muffin Turnip Wonton Custard Pebble Olive Gnocchi Bramble Marzipan Potato Scone Bagel Clementine Popcorn Cinnamon Miso Ramen Udon Matcha Yuzu Lychee Walnut Cashew Doughnut Macaron Tapioca Cobbler Strudel Chutney Pumpkin Kumquat'.split(' ');
-const COLORS=['#e5305f','#ff8a3d','#ffc93d','#2a9d7c','#3f8fd2','#9a5bd0'];
-const SAID=['is mortified.','has gone pink.','wasn’t ready.','needs a minute.','would like to leave.','is pretending to be a rock.','would rather you hadn’t.','hoped nobody saw that.'];
+const COLORS=['#7a3bdc','#ff8a3d','#ffc93d','#2a9d7c','#3f8fd2','#b794f6'];
+const SAID=['is mortified.','has gone purple.','wasn’t ready.','needs a minute.','would like to leave.','is pretending to be a rock.','would rather you hadn’t.','hoped nobody saw that.'];
 const all=[];let W=0,H=0,cx=0,base=0,rise=0,unit=1,raf=0,then=0,rest=0,grab=null,beat=0,lag=0,grip=.16;
 const night=()=>(document.documentElement.dataset.theme||(darkQ.matches?'dark':'light'))=='dark';
 const setNight=()=>document.documentElement.classList.toggle('night',night());setNight();
@@ -468,7 +468,7 @@ function land(under){
   let a='',b='',tufts='';const r=rng(9);for(let x=0;x<=W+20;x+=20){const y=floor(x);a+=`L${x} ${n1(y-30*unit+Math.sin(x/47)*4)}`;b+=`L${x} ${n1(y-9*unit+Math.sin(x/31+2)*3)}`}
   for(let x=0;x<W;x+=9+r()*16){const y=floor(x)-7*unit,h=(12+r()*17)*unit,d=(r()-.5)*16;tufts+=`M${n1(x-4)} ${n1(y+8)}Q${n1(x+d*.3)} ${n1(y-h*.5)} ${n1(x+d)} ${n1(y-h)}Q${n1(x+4+d*.3)} ${n1(y-h*.4)} ${n1(x+5)} ${n1(y+8)}Z`}
   $('slope').innerHTML=`<path d="M0 ${H}${a}V${H}Z" fill="var(--grass)"/>`;
-  let fl='';for(let x=r()*60;x<W;x+=70+r()*150)fl+=put(n1(x),n1(floor(x)+(4+r()*16)*unit),n1(r()*70),n1((.65+r()*.4)*unit**.5),flower(r()<.6?'#fff':'#ffb3c4'));
+  let fl='';for(let x=r()*60;x<W;x+=70+r()*150)fl+=put(n1(x),n1(floor(x)+(4+r()*16)*unit),n1(r()*70),n1((.65+r()*.4)*unit**.5),flower(r()<.6?'#fff':'#cbb2ff'));
   $('lip').innerHTML=`<path d="M0 ${H}${b}V${H}Z" fill="var(--green)"/><path d="${tufts}" fill="var(--green)"/>${fl}`;
 }
 function fill(){ /* measure, then build a settled heap before anything is shown */
@@ -484,7 +484,8 @@ function fill(){ /* measure, then build a settled heap before anything is shown 
   count();for(const b of all){b.vx=b.vy=b.w=b.sq=b.sv=0}layer();paint();
 }
 const gap=(r,n=9)=>{let best=cx,low=-1;for(let i=0;i<n;i++){const x=cx+(n>5?(i/(n-1)-.5):Math.random()-.5)*W*.6,y=Math.min(H,...all.filter(b=>Math.abs(b.x-x)<(b.r+r)*.8).map(b=>b.y-b.r));if(y>low){low=y;best=x}}return best}; /* where the pile is lowest, so a newcomer lands in plain sight */
-const saved=()=>{try{return JSON.parse(localStorage.myPandas||'[]')}catch{return[]}};
+const WAS={'#e5305f':'#7a3bdc','#9a5bd0':'#b794f6'},recolor=o=>{if(WAS[o?.color])o.color=WAS[o.color];return o}; /* colours the page used to have, still in visitors' saved pandas */
+const saved=()=>{try{return JSON.parse(localStorage.myPandas||'[]').map(recolor)}catch{return[]}};
 fill();
 if(!slow.matches)setTimeout(()=>{const r=rng(3);[-.86,.88,-.8].forEach((s,i)=>setTimeout(()=>{const b=add({...fresh(r),pose:'sit',r:[58,70,50][i]},cx+s*cx,floor(cx+s*cx)-90*unit);b.vx=-s*420*unit;b.w=-s*7},i*420))},500);
 document.fonts?.ready.then(()=>{if(hero.clientHeight!=H)fill()});
@@ -515,8 +516,8 @@ if(!slow.matches)setInterval(()=>{if(document.hidden)return;const s=pick([...doc
 ------------------------------------------------------------------- */
 const newborn=`${shape(fur(limb([62,12,90,12,104,-6],18,8),2,5,7),'#ff9bad')}${shape(fur(ring(16,-1,69,38),5,6,9),'#fff1f3')}${shape(fur(ring(16,2,65,35),2,7,9),'#ffabb9')}<path d="M-30 30Q30 40 80 6Q74 38 20 38T-30 30Z" fill="#fb93a7"/>${oval(56,33,17,9,'#ff9bad',-6)}${oval(-2,35,15,8,'#ff9bad',6)}
   ${oval(-76,-30,10,10,'#ff8ea2')}${oval(-20,-32,10,10,'#ff8ea2')}${shape(fur(ring(-48,-3,45,39),5,8,9),'#fff1f3')}${shape(fur(ring(-48,0,42,36),2,9,9),'#ffbcc8')}${oval(-65,-4,10,12,'#ff9fb1',30)}${oval(-31,-4,10,12,'#ff9fb1',-30)}${line('M-72-5q7 7 14 0M-38-5q7 7 14 0','#a8405a',3.4)}<path d="M-53 6q5-4 10 0q1 4-5 6q-6-2-5-6z" fill="#c94a69"/>${line('M-48 12v2M-54 15q3 4 6 0q3 4 6 0','#a8405a',2.6)}${oval(-79,13,8,5,'#ff7f9b')}${oval(-17,13,8,5,'#ff7f9b')}`;
-const butter=`<path d="M-78 0l16-16H90L74 0Z" fill="#fff3b8"/><path d="M-78 0H74V34H-78Z" fill="#ffd95a"/><path d="M74 0L90-16V18L74 34Z" fill="#e9b93a"/><path d="M-78 0H-20V34H-78Z" fill="#fffdfb"/><path d="M-78 0l16-16H-4L-20 0Z" fill="#fff"/>${line('M-66 0v34M-54 0v34M-42 0v34M-30 0v34','#ff9db0',3)}`;
-const lens=g=>`<g transform="translate(212 142)">${line('M84 92L132 146','#7f4638',24)}${line('M84 92L132 146','#a0604a',14)}<circle r="126" fill="#fffdfb"/><circle r="114" fill="light-dark(#ffe9d6,#7a3354)"/><clipPath id="c-lens"><circle r="114"/></clipPath><g clip-path="url(#c-lens)">${g}</g><circle r="120" fill="none" stroke="#2d2733" stroke-width="12"/>${line('M-84-52A100 100 0 0 1-46-88','#fff',9,'opacity=".9"')}</g>`;
+const butter=`<path d="M-78 0l16-16H90L74 0Z" fill="#fff3b8"/><path d="M-78 0H74V34H-78Z" fill="#ffd95a"/><path d="M74 0L90-16V18L74 34Z" fill="#e9b93a"/><path d="M-78 0H-20V34H-78Z" fill="#fffdfb"/><path d="M-78 0l16-16H-4L-20 0Z" fill="#fff"/>${line('M-66 0v34M-54 0v34M-42 0v34M-30 0v34','#b592ff',3)}`;
+const lens=g=>`<g transform="translate(212 142)">${line('M84 92L132 146','#7f4638',24)}${line('M84 92L132 146','#a0604a',14)}<circle r="126" fill="#fffdfb"/><circle r="114" fill="light-dark(#ffe9d6,#513689)"/><clipPath id="c-lens"><circle r="114"/></clipPath><g clip-path="url(#c-lens)">${g}</g><circle r="120" fill="none" stroke="#2d2733" stroke-width="12"/>${line('M-84-52A100 100 0 0 1-46-88','#fff',9,'opacity=".9"')}</g>`;
 const GROW=[
   ['100 g','3.5 oz','Pink, blind and almost bald, and about 1/900th the weight of its mother.','smitten',()=>lens(put(-4,34,0,1,butter)+put(-2,-8,0,1,newborn))+put(204,346,0,.32,butter+put(2,-42,0,1,newborn))],
   ['0.7 kg','1.5 lb','The black patches have arrived. The eyes are still shut.','calm',()=>lens(put(0,16,0,.86,loaf({mood:'sleepy'})))+put(200,332,0,.24,loaf({mood:'sleepy'}))],
@@ -524,7 +525,7 @@ const GROW=[
   ['4.7 kg','10.4 lb','First steps, several of them in the right direction.','startled',()=>put(210,292,0,.68,walk('cheerful'))],
   ['12.5 kg','27.5 lb','Has tried bamboo. Still prefers milk.','munching',()=>put(214,262,0,.82,sit({mood:'munching',hold:'bamboo'}))],
   ['27 kg','60 lb','Still on milk, and now far too heavy for a lap.','sleepy',()=>put(208,218,0,1.18,sit({mood:'cheerful',hat:'sprout',arm:'up'}))],
-  ['100 kg','220 lb','Moves out somewhere between 18 months and three years old, and gets on with eating.','smitten',()=>`${line('M34 306L338 52','#7f4638',11)}${put(190,186,0,1.5,sit({mood:'delighted'}))}${put(350,72,0,1.1,`<path d="M-44 6Q-50 62 0 64T44 6Q0-20-44 6Z" fill="#e5305f"/><path d="M10 64Q50 58 44 6Q30-2 22-4Q34 40 10 64Z" fill="#b81e48"/><path d="M-6-4Q-34-34-40-18T-2 0ZM6-4Q34-34 40-18T2 0Z" fill="#e5305f"/>${[[-20,20],[2,34],[-6,8],[22,22],[-22,42],[14,50]].map(([x,y])=>oval(x,y,5,5,'#fff')).join('')}`)}`]
+  ['100 kg','220 lb','Moves out somewhere between 18 months and three years old, and gets on with eating.','smitten',()=>`${line('M34 306L338 52','#7f4638',11)}${put(190,186,0,1.5,sit({mood:'delighted'}))}${put(350,72,0,1.1,`<path d="M-44 6Q-50 62 0 64T44 6Q0-20-44 6Z" fill="#7a3bdc"/><path d="M10 64Q50 58 44 6Q30-2 22-4Q34 40 10 64Z" fill="#5b21b6"/><path d="M-6-4Q-34-34-40-18T-2 0ZM6-4Q34-34 40-18T2 0Z" fill="#7a3bdc"/>${[[-20,20],[2,34],[-6,8],[22,22],[-22,42],[14,50]].map(([x,y])=>oval(x,y,5,5,'#fff')).join('')}`)}`]
 ];
 /* bamboo behind the family: tall beside the text, short once the drawing sits underneath it */
 const stacked=matchMedia('(max-width:1040px)');
@@ -545,10 +546,10 @@ const MENU={
   mood:[['calm','Calm'],['shy','Shy'],['cheerful','Cheerful'],['sleepy','Sleepy'],['smitten','Smitten'],['grumpy','Grumpy']],
   hat:[['none','Nothing'],['sprout','Sprout'],['blossoms','Blossoms'],['beanie','Beanie'],['bow','Bow'],['bun','A bun']],
   hold:[['none','Nothing'],['bamboo','Bamboo'],['heart','Heart'],['bun','A bun'],['cub','Smaller panda']],
-  color:[['#e5305f','Raspberry'],['#ff8a3d','Orange'],['#ffc93d','Yellow'],['#2a9d7c','Green'],['#3f8fd2','Blue'],['#9a5bd0','Purple']]
+  color:[['#7a3bdc','Grape'],['#ff8a3d','Orange'],['#ffc93d','Yellow'],['#2a9d7c','Green'],['#3f8fd2','Blue'],['#b794f6','Lilac']]
 };
-const TINT={'#e5305f':'#ffb3c4','#ff8a3d':'#ffd0a8','#ffc93d':'#ffe79a','#2a9d7c':'#a8dcc0','#3f8fd2':'#a9d3f2','#9a5bd0':'#d9bdf0'};
-const DUSK={'#e5305f':'#a8365a','#ff8a3d':'#b0602b','#ffc93d':'#a17a22','#2a9d7c':'#2c7a60','#3f8fd2':'#2f6aa0','#9a5bd0':'#7549a8'};
+const TINT={'#7a3bdc':'#b798ff','#ff8a3d':'#ffd0a8','#ffc93d':'#ffe79a','#2a9d7c':'#a8dcc0','#3f8fd2':'#a9d3f2','#b794f6':'#d6c4ff'};
+const DUSK={'#7a3bdc':'#5a34b4','#ff8a3d':'#b0602b','#ffc93d':'#a17a22','#2a9d7c':'#2c7a60','#3f8fd2':'#2f6aa0','#b794f6':'#8062c8'};
 const me={name:'Pudding',mood:'shy',hat:'sprout',hold:'bamboo',color:'#2a9d7c'};
 const thumbs={
   mood:v=>`<svg viewBox="-104 -112 208 160">${headOf(v)}</svg>`,
@@ -566,7 +567,7 @@ $('maker').onsubmit=e=>{e.preventDefault();const o={...me,name:me.name.trim()||'
   hero.scrollIntoView({behavior:slow.matches?'auto':'smooth'});setTimeout(()=>{if(all.length>=44)remove(all.find(b=>!b.o.mine)||all[0]);const b=add(o,gap(o.r*unit),-100*unit);setTimeout(()=>tell(b,`${o.name} made it.`),slow.matches?0:900)},slow.matches?0:750)};
 
 /* a picture to keep: redraw the panda with fixed daytime colours, then turn it into a PNG */
-const DAY='--fur:#fffdfb;--shade:#f3dfe6;--blk:#2d2733;--deep:#16111b;--rim:#574c63;--pad:#ff9db0;--blush:#ff7f9b;--leaf:#7cc46b;--bam:#3f9d5d;--bam2:#1f7350';
+const DAY='--fur:#fffdfb;--shade:#e7def6;--blk:#2d2733;--deep:#16111b;--rim:#574c63;--pad:#d3a4fb;--blush:#c878f5;--leaf:#7cc46b;--bam:#3f9d5d;--bam2:#1f7350';
 async function picture(){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="966" viewBox="-122 -136 244 262" style="${DAY}"><defs>${PARTS}</defs><style>.lids{display:none}</style>${sit(me)}</svg>`;
   const img=new Image;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
@@ -593,7 +594,7 @@ else{$('save').hidden=false;$('save').onclick=async()=>{const a=document.createE
 
 /* put back what the visitor had going */
 const start=d=>{let o=d;if(!o?.me)try{o=JSON.parse(localStorage.panda||'{}')}catch{o={}}
-  if(o?.me)for(const k in me)if(k=='name'?typeof o.me.name=='string':MENU[k].some(([v])=>v==o.me[k]))me[k]=k=='name'?o.me.name.slice(0,14):o.me[k];
+  if(recolor(o?.me))for(const k in me)if(k=='name'?typeof o.me.name=='string':MENU[k].some(([v])=>v==o.me[k]))me[k]=k=='name'?o.me.name.slice(0,14):o.me[k];
   $('name').value=me.name;$('age').value=clamp(0,o?.age|0,6);grow(+$('age').value);options();show()};
 start();window.claude?.hot?.ready?.(d=>d?.me&&start(d));
 }
