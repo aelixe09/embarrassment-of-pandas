@@ -33,9 +33,9 @@ Then open http://localhost:3000.
 
 The site is static files, set up for [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) in `wrangler.jsonc`. In the Cloudflare dashboard, make a new Worker from this repository and use:
 
-| Setting | Value |
-|---|---|
-| Build command | `pnpm build` |
+| Setting        | Value                       |
+| -------------- | --------------------------- |
+| Build command  | `pnpm build`                |
 | Deploy command | `pnpm exec wrangler deploy` |
 
 Every push to the main branch then goes live. To publish from your own computer instead, run `pnpm run deploy` and sign in when it asks.
