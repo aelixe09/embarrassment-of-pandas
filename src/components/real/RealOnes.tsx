@@ -61,6 +61,9 @@ export function RealOnes() {
                 WWF explains what still needs doing.
               </a>
             </p>
+            <a className="more" data-new="" href="/real">
+              How the wild ones are doing
+            </a>
           </div>
         </div>
       </div>

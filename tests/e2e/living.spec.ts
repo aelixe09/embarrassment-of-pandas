@@ -46,7 +46,11 @@ test("the pandas in the kitchen watch it too", async ({ page }) => {
 test("a yawn goes around", async ({ page }) => {
   await seeded(page);
   await page.goto("/");
-  await expect.poll(() => yawning(page), { timeout: 15_000 }).toBeGreaterThan(0);
+  await expect.poll(() => yawning(page), { timeout: 15_000, intervals: [100] }).toBeGreaterThan(0);
+  /* catching one is a matter of chance, and sometimes nobody does. Today everybody close by is lucky. */
+  await page.evaluate(() => {
+    Math.random = () => 0.3;
+  });
   await expect.poll(() => yawning(page), { timeout: 5000, intervals: [100] }).toBeGreaterThan(1);
   await expect.poll(() => yawning(page), { timeout: 15_000 }).toBe(0);
 });

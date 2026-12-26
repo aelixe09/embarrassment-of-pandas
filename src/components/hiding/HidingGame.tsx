@@ -112,6 +112,9 @@ export function HidingGame({ spots }: Props) {
           </button>
         ))}
       </div>
+      <a className="more" data-new="" href="/hide-and-seek">
+        Try it with the lights out
+      </a>
       <p className="sr" role="status">
         {news}
       </p>

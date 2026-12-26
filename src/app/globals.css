@@ -135,6 +135,23 @@ button.soft {
   max-width: 1240px;
   margin-inline: auto;
 }
+/* leads from a section to a page of its own */
+.more {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.more::after {
+  content: "\2192" / "";
+  display: inline-block;
+  margin-left: 0.4em;
+  transition: transform 0.15s;
+}
+.more:hover::after {
+  transform: translateX(4px);
+}
 .small {
   font-size: 14px;
   line-height: 1.5;

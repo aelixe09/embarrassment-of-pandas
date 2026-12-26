@@ -10,7 +10,8 @@ import { noChance, openArchive, ready, rebuild } from "./archive";
 
    Visitors who prefer less movement get the six facts as the original tiles, and
    that is how these pictures are taken. The walk through the forest that everyone
-   else gets is in wow.spec.ts. The panda maker is off the list: it has one more
+   else gets is in wow.spec.ts. Links to the pages that came later are marked
+   data-new and left out here. The panda maker is off the list: it has one more
    button than the original. */
 
 const SECTIONS = {
@@ -68,6 +69,7 @@ for (const { name, width, height, colorScheme } of VISITS)
     await openArchive(theirs);
     await ours.goto("/");
     await ready(ours);
+    await ours.addStyleTag({ content: "[data-new] { display: none !important }" });
     await Promise.all([theirs, ours].map(rebuild));
 
     const [places, here] = [await boxes(theirs), await boxes(ours)];

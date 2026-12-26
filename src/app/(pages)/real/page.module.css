@@ -1,0 +1,55 @@
+.counted {
+  background: var(--lilac);
+  padding-bottom: clamp(44px, 6vw, 88px);
+}
+.counted h1 {
+  margin-top: clamp(18px, 5svh, 56px);
+  font-size: clamp(40px, 6.6vw, 88px);
+  line-height: 0.98;
+  max-width: 13em;
+}
+.lead {
+  margin: 18px 0 clamp(30px, 5vw, 64px);
+  font-size: clamp(18px, 1.8vw, 23px);
+}
+
+.apart {
+  background: var(--green);
+  color: #fff;
+  padding-top: clamp(44px, 6vw, 88px);
+}
+.apart :focus-visible,
+.watch :focus-visible {
+  outline-color: #fff;
+}
+
+.news {
+  background: var(--paper);
+  padding-block: clamp(48px, 7vw, 100px);
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px clamp(32px, 6vw, 100px);
+}
+
+.watch {
+  background: var(--green);
+  color: #fff;
+  padding-top: clamp(44px, 6vw, 88px);
+}
+.cams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+.cams h2 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 820px) {
+  .two,
+  .cams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

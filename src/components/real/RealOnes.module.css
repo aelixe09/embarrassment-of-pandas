@@ -127,3 +127,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.when {
+  font-weight: 700;
+}

@@ -1,12 +1,14 @@
 /* Photographs the site, so that Claude can look at what it made.
      pnpm see                          every section, on a desktop, by day
      pnpm see hero maker               only these
+     pnpm see dumpling kitchen wild    other pages: any incident by name, kitchen, workshop and wild
      pnpm see --all                    desktop and phone, day and night, and with reduced motion
      pnpm see hero --phone --night     one combination
      pnpm see incidents                12 moments of the walk through the forest, while scrolling
      pnpm see incidents --along 6 --from 0.5 --to 0.7   a closer look at part of it (works for any section)
      pnpm see hero --frames 6          a strip of 6 moments, to judge movement
      pnpm see hero --press "Feed them" --frames 6      press a button first
+     pnpm see mochi --press "Put something on Mochi" --times 8      press it more than once
      pnpm see hero --poke --frames 6   poke a panda first (or --hold one)
      pnpm see maker --zoom 3           larger, for small details
      pnpm see maker --panda hat=frog   put this panda in the maker
@@ -26,6 +28,15 @@ const SECTIONS = {
   maker: "#make",
   real: "#real",
   footer: "footer",
+};
+/* the other pages: the first screen of each, or all of it with --full */
+const PAGES = {
+  ...Object.fromEntries(
+    ["dumpling", "noodle", "mochi", "biscuit", "bean", "tofu"].map((name) => [name, `/incidents/${name}`]),
+  ),
+  kitchen: "/hide-and-seek",
+  workshop: "/make",
+  wild: "/real",
 };
 const SIZES = {
   desktop: { width: 1440, height: 900 },
@@ -48,6 +59,8 @@ const { values: flags, positionals } = parseArgs({
     from: { type: "string", default: "0" },
     to: { type: "string", default: "1" },
     press: { type: "string" },
+    times: { type: "string", default: "1" },
+    full: { type: "boolean" },
     poke: { type: "boolean" },
     hold: { type: "boolean" },
     zoom: { type: "string", default: "1" },
@@ -56,12 +69,14 @@ const { values: flags, positionals } = parseArgs({
   },
 });
 
-const unknown = positionals.filter((name) => !SECTIONS[name]);
+const unknown = positionals.filter((name) => !SECTIONS[name] && !PAGES[name]);
 if (unknown.length) {
-  console.error(`No section called ${unknown.join(", ")}. There is: ${Object.keys(SECTIONS).join(", ")}`);
+  console.error(
+    `No section called ${unknown.join(", ")}. There is: ${Object.keys({ ...SECTIONS, ...PAGES }).join(", ")}`,
+  );
   process.exit(1);
 }
-const names = positionals.length ? positionals : Object.keys(SECTIONS);
+const names = positionals.length ? positionals : Object.keys(flags.all ? { ...SECTIONS, ...PAGES } : SECTIONS);
 const size = flags.phone ? "phone" : flags.tablet ? "tablet" : "desktop";
 const visits = flags.all
   ? [
@@ -107,7 +122,10 @@ mkdirSync("shots", { recursive: true });
 
 /** Do something to the page, so that the next pictures show what comes of it. */
 async function react(page) {
-  if (flags.press) await page.getByRole("button", { name: flags.press }).click({ noWaitAfter: true });
+  for (let i = 0; flags.press && i < Number(flags.times); i++) {
+    if (i) await page.waitForTimeout(500);
+    await page.getByRole("button", { name: flags.press }).first().click({ noWaitAfter: true });
+  }
   if (!flags.poke && !flags.hold) return;
   const at = await page.locator(".p").evaluateAll((all) => {
     const middle = (el) => {
@@ -141,13 +159,29 @@ async function visit({ size, night, still }) {
       localStorage.panda = JSON.stringify({ me, age: 0 });
     }, me);
   }
-  await page.goto(url).catch(() => {
-    throw new Error(`Nothing answers at ${url}. Start the site first: pnpm dev`);
-  });
-  await page.waitForTimeout(still ? 500 : 4500); /* the latecomers and the butterfly */
+  let at = "";
   for (const name of names) {
-    const section = page.locator(SECTIONS[name]).first();
+    const path = PAGES[name] ?? "";
+    if (!at || at !== url + path) {
+      at = url + path;
+      await page.goto(at).catch(() => {
+        throw new Error(`Nothing answers at ${at}. Start the site first: pnpm dev`);
+      });
+      await page.waitForTimeout(still || path ? 800 : 4500); /* the latecomers and the butterfly */
+    }
     const file = `shots/${[flags.archive && "archive", name, size, night && "night", still && "still"].filter(Boolean).join("-")}.png`;
+    if (path) {
+      await react(page);
+      const shots = [];
+      for (let i = 0; i < frames; i++) {
+        if (i) await page.waitForTimeout(Number(flags.every));
+        shots.push(await page.screenshot({ fullPage: flags.full }));
+      }
+      writeFileSync(file, frames > 1 ? strip(shots, Math.min(frames, 4)) : shots[0]);
+      console.log(file);
+      continue;
+    }
+    const section = page.locator(SECTIONS[name]).first();
     /* the facts are a walk, unless somebody prefers less movement */
     const moments = Number(flags.along ?? (name === "incidents" && !still && !flags.archive ? 12 : 0));
     if (moments) {

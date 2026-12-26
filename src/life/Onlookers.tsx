@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { calm } from "@/lib/motion";
 import { onNightChange, showNight } from "@/lib/night";
@@ -44,6 +45,9 @@ class Onlooker {
 }
 
 export function Onlookers() {
+  const path = usePathname();
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another page has other pandas on it
   useEffect(() => {
     const timers = new Timers();
     const off = new AbortController();
@@ -131,6 +135,6 @@ export function Onlookers() {
       seen.disconnect();
       stopWatching();
     };
-  }, []);
+  }, [path]);
   return null;
 }

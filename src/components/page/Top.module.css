@@ -1,0 +1,38 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 clamp(11px, 2.6vw, 34px);
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: clamp(14px, 1.9vw, 16px);
+}
+.top a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top a:hover,
+.top a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.top svg {
+  width: 44px;
+  height: 34px;
+}
+@media (max-width: 370px) {
+  .top {
+    gap: 0 7px;
+    padding-inline: 8px;
+    font-size: 12.5px;
+  }
+  .top svg {
+    width: 36px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,6 @@
+.workshop {
+  background: var(--paper);
+}
+.workshop nav {
+  padding-bottom: 10px;
+}

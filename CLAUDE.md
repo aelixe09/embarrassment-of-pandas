@@ -1,6 +1,7 @@
 # Embarrassment of pandas
 
-A playful site about giant pandas: a pile to poke, true facts, hide and seek, a cub to raise and a panda maker. Next.js
+A playful site about giant pandas: a pile to poke, true facts, hide and seek, a cub to raise, a panda maker, and a page for
+each of them. Next.js
 App Router and TypeScript, exported as static files and served by Cloudflare.
 
 @AGENTS.md
@@ -11,8 +12,9 @@ App Router and TypeScript, exported as static files and served by Cloudflare.
    checks its fingerprint.
 2. **It has to stay cute.** Round, soft, blushing and a bit embarrassed. If a new effect is impressive but not cute,
    change the effect. Look at every visual change with the `see-pandas` skill before calling it done.
-3. **Every fact is true and has a source** in `src/components/footer/Footer.tsx`. Don't write one from memory. The
-   pandas' names and what they say are made up, and the site says so.
+3. **Every fact is true and has a source.** On the first page it is in `src/components/footer/Footer.tsx`. On the others it
+   stands next to the fact: `src/lib/incidents.ts` and `src/lib/real.ts`. Don't write one from memory. The pandas' names
+   and what they say are made up, and the site says so.
 4. **Movement is free only if it is cheap.**
    - Animate `transform` and `opacity` only.
    - Anything that repeats stops when it is off screen or the tab is hidden.
@@ -52,7 +54,14 @@ Run `pnpm install` first in a fresh checkout.
 - `src/components/incidents/` is the walk through the forest. `Incidents.tsx` is the six facts, `Forest.tsx` what
   surrounds them, and `SledRun.tsx` the way down afterwards. The repeating forest is SVG files from `src/panda/forest.ts`,
   served at `/art/` by `src/app/art/[file]/route.ts`. The hill and Tofu's route are in `src/panda/snow.ts`.
-- `src/components/Shortcuts.tsx` sends far links by rolling panda (`src/lib/roll.ts`). Pages added later get this for free.
+- `src/components/Shortcuts.tsx` sends far links by rolling panda (`src/lib/roll.ts`). New pages get this for free.
+- `src/app/(pages)/` is every page but the first: the six incidents, `hide-and-seek`, `make` and `real`. Their words are in
+  `src/lib/incidents.ts` and `src/lib/real.ts`, their top and sources in `src/components/page/`.
+- `src/components/toys/` has a toy per incident. The rules are in `src/lib/games.ts` (pure) and the drawings in
+  `src/panda/toys.ts`. `useGame.ts` has timers that stop with the page, and `Controls.tsx` says what happened out loud.
+- `src/components/kitchen/` is hide and seek in the dark (rules in `src/lib/kitchen.ts`), and
+  `src/components/maker/Shelf.tsx` the pandas somebody made.
+- `src/lib/voices.ts` makes Bean's sounds with Web Audio. Nothing makes a sound until somebody presses a button for it.
 - `src/lib/friend.ts` packs a panda into a link and unpacks it. Anyone can write such a link: let only what is on the menu
   through, and show the name as text.
 - `src/components/` has a folder per section with its CSS Module. Shared colors and buttons are in `src/app/globals.css`.
@@ -81,8 +90,12 @@ Run `pnpm install` first in a fresh checkout.
 - The first pile is the same on every visit because its randomness is seeded. Adding, removing or reordering a call to
   `random()` in `cast.ts` or `world.ts` changes it.
 - Visitors have pandas saved in `localStorage` (`panda` and `myPandas`), some from the original page. Keep reading old
-  ones.
+  ones. Their best scores are in `best`.
+- `src/panda/toys.ts` changes existing drawings with `swap()`, which stops the build when the
+  drawing no longer has what it looks for. Fix the call, don't loosen it.
 - `tests/e2e/same-as-archive.spec.ts` compares each section with the archive, pixel by pixel. When you redesign a section
-  on purpose, take it off that list and say so. It runs with reduced motion, so it sees the six tiles, not the walk.
+  on purpose, take it off that list and say so. It runs with reduced motion, so it sees the six tiles, not the walk. Small
+  things the archive doesn't have, like links to other pages, get `data-new`, and the test leaves them out.
+- `checkVisibility()` says yes to a part of a drawing with `display: none`. Ask `getComputedStyle(el).display` in tests.
 - Colors are `light-dark()` pairs. `.night` on `<html>` is for the few things that need more than a color change.
 - Static export means no server: no redirects, headers or cookies in Next. Headers go in `public/_headers`.
