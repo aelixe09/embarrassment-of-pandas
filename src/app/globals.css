@@ -1,0 +1,176 @@
+:root {
+  color-scheme: light dark;
+  /* sky and hills */
+  --sky: light-dark(#c9b1ff, #21153f);
+  --sky2: light-dark(#f3e6ff, #61409a);
+  --sun: light-dark(#fff4dd, #ffe6cc);
+  --hill1: light-dark(#dcc9ff, #513689);
+  --hill1b: light-dark(#cfb8fb, #472e7b);
+  --hill2: light-dark(#bfa0f5, #3f286f);
+  --hill2b: light-dark(#ae8bec, #372262);
+  --hill3: light-dark(#b9d6a4, #3b4a48);
+  --cane1: light-dark(#9ccf96, #35594f);
+  --cane2: light-dark(#5fb47a, #1f5f4d);
+  /* text, buttons and surfaces */
+  --ink: light-dark(#2d2733, #f1eaff);
+  --hot: light-dark(#7a3bdc, #b593ff);
+  --hotink: light-dark(#fff, #1d1038);
+  --green: light-dark(#1f7a58, #0f4437);
+  --grass: light-dark(#86cc70, #2f7a56);
+  --lilac: light-dark(#dccaff, #3b2670);
+  --paper: light-dark(#fbf8ff, #1b1136);
+  --wall: light-dark(#ffd972, #1f3d6b);
+  --wall2: light-dark(#f9cd58, #28497d);
+  --wing: light-dark(#7a3bdc, #ffc23d);
+  --wing2: light-dark(#b794f6, #ffe08f);
+  /* the pandas themselves */
+  --fur: light-dark(#fffdfb, #f2edfb);
+  --shade: light-dark(#e7def6, #c6b8e0);
+  --blk: light-dark(#2d2733, #211a29);
+  --deep: #16111b;
+  --rim: light-dark(#574c63, #5f5270);
+  --pad: #d3a4fb;
+  --blush: #c878f5;
+  --leaf: light-dark(#7cc46b, #6fb565);
+  --bam: light-dark(#3f9d5d, #35885a);
+  --bam2: #1f7350;
+  --bark: #a0604a;
+  --bark2: #7f4638;
+
+  --fat: var(--font-bagel-more), var(--font-bagel), "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --round: var(--font-zen), "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
+  /* the page's side margin */
+  --gutter: max(5vw, 16px);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--green);
+  color: var(--ink);
+  font: 500 17px / 1.6 var(--round);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font: 400 1em / 1.04 var(--fat);
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(34px, 6.2vw, 60px);
+}
+h3 {
+  font-size: clamp(25px, 2.5vw, 32px);
+  line-height: 1.08;
+}
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Drawings that are off screen are not drawn. Without this, every panda that
+   blinks makes the browser go through all the shapes on the page. It also cuts
+   off whatever sticks out of a picture by more than the margin. A drawing that
+   needs more room has to opt out with content-visibility: visible. */
+:where(main svg[viewBox]) {
+  content-visibility: auto;
+  overflow-clip-margin: 90px;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: light-dark(#fff, #1d1038);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+button:hover {
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(1px) scale(0.98);
+}
+button.soft {
+  background: light-dark(#fff, #7252c2);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
+}
+
+.pad {
+  padding-inline: var(--gutter);
+}
+.mid {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* .sr is only for screen readers. .key shows itself once a keyboard reaches it. */
+.sr,
+.key:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.7s;
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+  button {
+    padding-inline: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

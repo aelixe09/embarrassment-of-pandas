@@ -1,0 +1,24 @@
+/* Breathing. The whole <svg> breathes, never a part inside it: then nothing has
+   to be painted again. See figure.ts for why that matters. */
+
+.p svg,
+.breathes {
+  transform-origin: 50% 97%;
+  animation: breathe var(--breath, 1.7s) ease-in-out var(--late, 0s) infinite alternate;
+}
+.night .p svg,
+.night .breathes {
+  animation-duration: calc(var(--breath, 1.7s) * 1.6);
+}
+@keyframes breathe {
+  from {
+    transform: scale(1.006, 0.994);
+  }
+  to {
+    transform: scale(0.992, 1.022);
+  }
+}
+.resting .p svg,
+.breathes[data-away] {
+  animation-play-state: paused;
+}
