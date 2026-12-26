@@ -3,6 +3,8 @@
      pnpm see hero maker               only these
      pnpm see --all                    desktop and phone, day and night, and with reduced motion
      pnpm see hero --phone --night     one combination
+     pnpm see incidents                12 moments of the walk through the forest, while scrolling
+     pnpm see incidents --along 6 --from 0.5 --to 0.7   a closer look at part of it (works for any section)
      pnpm see hero --frames 6          a strip of 6 moments, to judge movement
      pnpm see hero --press "Feed them" --frames 6      press a button first
      pnpm see hero --poke --frames 6   poke a panda first (or --hold one)
@@ -42,6 +44,9 @@ const { values: flags, positionals } = parseArgs({
     archive: { type: "boolean" },
     frames: { type: "string", default: "1" },
     every: { type: "string", default: "150" },
+    along: { type: "string" },
+    from: { type: "string", default: "0" },
+    to: { type: "string", default: "1" },
     press: { type: "string" },
     poke: { type: "boolean" },
     hold: { type: "boolean" },
@@ -71,19 +76,29 @@ const url = flags.archive ? new URL("../archive/index.html", import.meta.url).hr
 const frames = Number(flags.frames);
 
 /** Several moments next to each other in one picture. */
-function strip(pictures) {
+function strip(pictures, columns = pictures.length) {
   const all = pictures.map((p) => PNG.sync.read(p));
   const gap = 8;
-  const out = new PNG({
-    width: all.reduce((w, p) => w + p.width + gap, -gap),
-    height: Math.max(...all.map((p) => p.height)),
-  });
-  let x = 0;
-  for (const p of all) {
-    PNG.bitblt(p, out, 0, 0, p.width, p.height, x, 0);
-    x += p.width + gap;
-  }
+  const [w, h] = ["width", "height"].map((side) => Math.max(...all.map((p) => p[side])) + gap);
+  const out = new PNG({ width: columns * w - gap, height: Math.ceil(all.length / columns) * h - gap });
+  for (const [i, p] of all.entries())
+    PNG.bitblt(p, out, 0, 0, p.width, p.height, (i % columns) * w, Math.floor(i / columns) * h);
   return PNG.sync.write(out);
+}
+
+/** What a visitor sees at several points while scrolling through a tall section. */
+async function along(page, section, moments) {
+  const shots = [];
+  for (let i = 0; i < moments; i++) {
+    const part = Number(flags.from) + ((flags.to - flags.from) * i) / Math.max(1, moments - 1);
+    await section.evaluate((el, part) => {
+      const r = el.getBoundingClientRect();
+      scrollTo({ top: r.top + scrollY + part * (r.height - innerHeight), behavior: "instant" });
+    }, part);
+    await page.waitForTimeout(200);
+    shots.push(await page.screenshot());
+  }
+  return strip(shots, Math.min(moments, 4));
 }
 
 const installed = "/opt/pw-browsers/chromium";
@@ -132,6 +147,14 @@ async function visit({ size, night, still }) {
   await page.waitForTimeout(still ? 500 : 4500); /* the latecomers and the butterfly */
   for (const name of names) {
     const section = page.locator(SECTIONS[name]).first();
+    const file = `shots/${[flags.archive && "archive", name, size, night && "night", still && "still"].filter(Boolean).join("-")}.png`;
+    /* the facts are a walk, unless somebody prefers less movement */
+    const moments = Number(flags.along ?? (name === "incidents" && !still && !flags.archive ? 12 : 0));
+    if (moments) {
+      writeFileSync(file, await along(page, section, moments));
+      console.log(file);
+      continue;
+    }
     await section.scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
     await react(page);
@@ -140,7 +163,6 @@ async function visit({ size, night, still }) {
       if (i) await page.waitForTimeout(Number(flags.every));
       shots.push(await section.screenshot());
     }
-    const file = `shots/${[flags.archive && "archive", name, size, night && "night", still && "still"].filter(Boolean).join("-")}.png`;
     writeFileSync(file, frames > 1 ? strip(shots) : shots[0]);
     console.log(file);
   }

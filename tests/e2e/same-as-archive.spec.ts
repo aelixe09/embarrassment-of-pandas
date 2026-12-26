@@ -6,14 +6,18 @@ import { noChance, openArchive, ready, rebuild } from "./archive";
 
 /* Photographs the archive and the new site side by side and compares them, one
    section at a time. Delete a section from this list once it has been
-   redesigned on purpose. */
+   redesigned on purpose.
+
+   Visitors who prefer less movement get the six facts as the original tiles, and
+   that is how these pictures are taken. The walk through the forest that everyone
+   else gets is in wow.spec.ts. The panda maker is off the list: it has one more
+   button than the original. */
 
 const SECTIONS = {
   hero: "#top",
   incidents: "#incidents",
   "hide and seek": "#hiding",
   "growing up": "#growing",
-  maker: "#make",
   "real ones": "#real",
   footer: "footer",
 };
@@ -34,7 +38,7 @@ const boxes = (page: Page) =>
     (sections) =>
       Object.entries(sections).map(([name, selector]) => {
         const r = document.querySelector(selector)?.getBoundingClientRect();
-        return { name, top: Math.round((r?.top ?? 0) + scrollY), height: Math.round(r?.height ?? 0) };
+        return { name, top: (r?.top ?? 0) + scrollY, height: Math.round(r?.height ?? 0) };
       }),
     SECTIONS,
   );
@@ -66,19 +70,21 @@ for (const { name, width, height, colorScheme } of VISITS)
     await ready(ours);
     await Promise.all([theirs, ours].map(rebuild));
 
-    const places = await boxes(theirs);
-    expect.soft(await boxes(ours), "every section is in the same place").toEqual(places);
+    const [places, here] = [await boxes(theirs), await boxes(ours)];
+    const heights = (list: typeof places) => list.map(({ name, height }) => [name, height]);
+    expect.soft(heights(here), "every section is as tall as it was").toEqual(heights(places));
 
     const [a, b] = [await photo(theirs), await photo(ours)];
     const w = Math.min(a.width, b.width);
-    for (const { name: section, top, height: tall } of places) {
-      const h = Math.min(tall, a.height - top, b.height - top);
-      const crop = (from: PNG) => {
-        const to = new PNG({ width: w, height: h });
-        PNG.bitblt(from, to, 0, top, w, h, 0, 0);
-        return to;
+    for (const [i, { name: section, height: tall }] of places.entries()) {
+      const [from, to] = [Math.round(places[i].top), Math.round(here[i].top)];
+      const h = Math.min(tall, a.height - from, b.height - to);
+      const crop = (whole: PNG, top: number) => {
+        const part = new PNG({ width: w, height: h });
+        PNG.bitblt(whole, part, 0, top, w, h, 0, 0);
+        return part;
       };
-      const [x, y, diff] = [crop(a), crop(b), new PNG({ width: w, height: h })];
+      const [x, y, diff] = [crop(a, from), crop(b, to), new PNG({ width: w, height: h })];
       const off = pixelmatch(x.data, y.data, diff.data, w, h, { threshold: 0.1 }) / (w * h);
       if (off > TOLERANCE)
         /* left in test-results/ to look at */

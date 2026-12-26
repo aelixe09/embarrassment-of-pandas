@@ -1,5 +1,6 @@
 import { calm } from "@/lib/motion";
 import { isNight, onNightChange, setNight } from "@/lib/night";
+import { travel } from "@/lib/roll";
 import { savedPandas } from "@/lib/saved";
 import { type TimerId, Timers } from "@/lib/timers";
 import { Figure } from "@/life/figure";
@@ -378,10 +379,10 @@ export class Pile {
   }
 
   /** @param aside shown a little higher, and not read out */
-  tell(b: Actor, text: string, aside = false) {
+  tell(b: Actor, text: string, aside = false, ms = 2100) {
     const { tag, news } = this.stage;
     this.timers.clear(this.told?.timer);
-    this.told = { b, up: aside ? 22 : 0, timer: this.timers.later(2100, () => tag.classList.remove("on")) };
+    this.told = { b, up: aside ? 22 : 0, timer: this.timers.later(ms, () => tag.classList.remove("on")) };
     tag.textContent = text;
     if (!aside) news.textContent = text;
     tag.classList.add("on");
@@ -595,14 +596,25 @@ export class Pile {
   }
 
   /** A panda the visitor made arrives. */
-  welcome(o: Panda) {
-    this.hero.scrollIntoView({ behavior: this.still ? "auto" : "smooth" });
-    this.timers.later(this.still ? 0 : 750, () => {
-      this.makeRoom();
-      const { world } = this;
-      const b = this.add(o, world.gap(o.r * world.unit), -100 * world.unit);
-      this.timers.later(this.still ? 0 : 900, () => this.tell(b, `${o.name} made it.`));
+  async welcome(o: Panda) {
+    await travel(this.hero);
+    this.timers.later(this.still ? 0 : 120, () => this.arrive(o, `${o.name} made it.`));
+  }
+
+  /** A panda from a friend arrives. Everybody has a look at it. */
+  receive(o: Panda) {
+    this.timers.later(this.still ? 0 : 1500, () => {
+      const b = this.arrive(o, `A friend sent you ${o.name}.`, 4200);
+      this.life.notice(() => (this.world.bodies.includes(b) ? [b.x, b.y] : null), 4000);
     });
+  }
+
+  private arrive(o: Panda, words: string, ms?: number) {
+    this.makeRoom();
+    const { world } = this;
+    const b = this.add(o, world.gap(o.r * world.unit), -100 * world.unit);
+    this.timers.later(this.still ? 0 : 900, () => this.tell(b, words, false, ms));
+    return b;
   }
 
   /** Everyone falls asleep or wakes up. */

@@ -184,7 +184,8 @@ export class Life {
 
   /** One yawns, and halfway through, its neighbours feel one coming too. */
   private yawn(b: Actor, catching: number, caught: { n: number }) {
-    if (!this.canYawn(b)) return;
+    /* a wave dies out as soon as nobody can see it */
+    if (this.pile.away || !this.canYawn(b)) return;
     this.mind(b).yawned = performance.now();
     this.pile.yawn(b);
     this.timers.later(850, () => {

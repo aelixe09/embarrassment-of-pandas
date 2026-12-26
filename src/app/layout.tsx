@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Drawing } from "@/components/Drawing";
+import { Shortcuts } from "@/components/Shortcuts";
 import { fonts } from "@/fonts";
 import { NIGHT_SCRIPT } from "@/lib/night";
 import { Onlookers } from "@/life/Onlookers";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Drawing markup={`<defs>${PARTS}</defs>`} width="0" height="0" style={{ position: "absolute" }} />
         {children}
         <Onlookers />
+        <Shortcuts />
       </body>
     </html>
   );

@@ -1,8 +1,9 @@
 "use client";
 
-import { type CSSProperties, type FormEvent, memo, useState } from "react";
+import { type CSSProperties, type FormEvent, memo, type ReactNode, useState } from "react";
 import { Drawing } from "@/components/Drawing";
 import { changeDraft, type Me, NAME_LENGTH, useDraft } from "@/lib/draft";
+import { linkTo, seated } from "@/lib/friend";
 import { throwOnPile } from "@/lib/saved";
 import { LivePanda } from "@/life/LivePanda";
 import { headOf, type Mood } from "@/panda/faces";
@@ -49,7 +50,7 @@ const FIELDS = [
 
 export function Maker() {
   const { me } = useDraft();
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState<ReactNode>("");
   const [day, night] = EASEL[me.color];
   const change = (next: Partial<Me>) => changeDraft({ me: next });
 
@@ -65,16 +66,29 @@ export function Maker() {
 
   function throwIt(e: FormEvent) {
     e.preventDefault();
-    throwOnPile({
-      ...me,
-      name: me.name.trim() || "Nobody",
-      id: Date.now(),
-      mine: 1,
-      pose: "sit",
-      r: 84,
-      lean: 0,
-      arm: "",
-    });
+    throwOnPile(seated(me));
+  }
+
+  async function send() {
+    setNote("");
+    const url = linkTo(me);
+    const name = me.name.trim() || "Nobody";
+    try {
+      /* phones have a proper way to send something to somebody */
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ title: `${name} is on its way`, text: `${name} would like to join your pile.`, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setNote(`Copied a link. ${name} lands on the pile of whoever opens it.`);
+    } catch (error) {
+      if ((error as Error).name === "AbortError") return; /* changed their mind */
+      setNote(
+        <>
+          Send this link: <a href={url}>{url}</a>
+        </>,
+      );
+    }
   }
 
   async function save() {
@@ -166,6 +180,9 @@ export function Maker() {
         <div className={s.acts}>
           <button type="submit" className={s.go}>
             Throw it on the pile
+          </button>
+          <button type="button" className="soft" onClick={send}>
+            Send it to a friend
           </button>
           <button type="button" className="soft" onClick={surprise}>
             Surprise me

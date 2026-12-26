@@ -2,7 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Drawing } from "@/components/Drawing";
-import { onThrow } from "@/lib/saved";
+import { seated, unwrap } from "@/lib/friend";
+import { keep, onThrow } from "@/lib/saved";
 import { hills } from "@/panda/scenery";
 import { BUTTERFLY } from "@/pile/butterfly";
 import { Pile } from "@/pile/pile";
@@ -46,8 +47,20 @@ export function HeroStage({ children }: { children: ReactNode }) {
     );
     pile.current = p;
     const stop = onThrow((panda) => p.welcome(panda));
+    /* on arrival, or when a link is opened in a tab that is already here */
+    const receive = () => {
+      const gift = unwrap();
+      if (!gift) return;
+      const panda = seated(gift);
+      p.receive(panda);
+      keep(panda);
+    };
+    const opening = setTimeout(receive);
+    addEventListener("hashchange", receive);
     return () => {
       stop();
+      clearTimeout(opening);
+      removeEventListener("hashchange", receive);
       p.destroy();
       pile.current = null;
     };

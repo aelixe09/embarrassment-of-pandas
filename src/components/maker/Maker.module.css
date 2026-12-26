@@ -65,6 +65,9 @@
 .many {
   margin-top: 12px;
 }
+.note {
+  overflow-wrap: anywhere;
+}
 .note:empty {
   display: none;
 }

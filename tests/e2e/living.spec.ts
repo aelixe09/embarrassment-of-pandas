@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { ready } from "./archive";
+import { noChance, ready } from "./archive";
 
 /* Pandas that are left alone: they breathe, look around, yawn, and know when to stop. */
 
@@ -82,8 +82,8 @@ test("the panda in the maker puts its hat on, and lets go of its snack", async (
     .toEqual([null, null, null, "arm-l", "arm-r", "head"].map((c) => c ?? undefined));
 });
 
-test("nothing moves while the pile is out of sight", async ({ page }) => {
-  await page.addInitScript(() => {
+const countFrames = (page: Page) =>
+  page.addInitScript(() => {
     const count = { frames: 0 };
     Object.assign(window, { count });
     const ask = window.requestAnimationFrame.bind(window);
@@ -92,16 +92,33 @@ test("nothing moves while the pile is out of sight", async ({ page }) => {
       return ask(fn);
     };
   });
-  await page.goto("/");
-  await ready(page);
-  await page.waitForTimeout(4500); /* everyone has arrived */
+
+/** Scroll to the very bottom, and see whether anything is still being moved after a while. */
+async function leave(page: Page, wait: number) {
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await expect(page.locator('[data-stage="pile"]')).toHaveClass(/resting/);
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(wait);
   const frames = () => page.evaluate(() => (window as unknown as { count: { frames: number } }).count.frames);
   const before = await frames();
   await page.waitForTimeout(3000);
   expect((await frames()) - before).toBeLessThan(5);
+}
+
+test("nothing moves while the pile is out of sight", async ({ page }) => {
+  await countFrames(page);
+  await page.goto("/");
+  await ready(page);
+  await page.waitForTimeout(4500); /* everyone has arrived */
+  await leave(page, 1500);
+});
+
+test("a yawn stops going around when nobody is looking", async ({ page }) => {
+  await noChance(page); /* every neighbour of the first one catches it */
+  await countFrames(page);
+  await page.goto("/");
+  await ready(page);
+  await expect.poll(() => yawning(page), { timeout: 15_000, intervals: [100] }).toBeGreaterThan(1);
+  await leave(page, 3000); /* whoever has started may finish */
 });
 
 test("with reduced motion they keep still, but still react", async ({ page }) => {

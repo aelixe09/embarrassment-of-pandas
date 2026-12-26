@@ -49,8 +49,25 @@ Run `pnpm install` first in a fresh checkout.
 - `src/pile/` is the heap. `world.ts` is the physics (pure), `cast.ts` is who they are and what they say, `land.ts` draws
   the hollow they sit in, `pile.ts` moves them on the page, `life.ts` is what they do when left alone (look around, yawn,
   snore), and `butterfly.ts` is the butterfly.
+- `src/components/incidents/` is the walk through the forest. `Incidents.tsx` is the six facts, `Forest.tsx` what
+  surrounds them, and `SledRun.tsx` the way down afterwards. The repeating forest is SVG files from `src/panda/forest.ts`,
+  served at `/art/` by `src/app/art/[file]/route.ts`. The hill and Tofu's route are in `src/panda/snow.ts`.
+- `src/components/Shortcuts.tsx` sends far links by rolling panda (`src/lib/roll.ts`). Pages added later get this for free.
+- `src/lib/friend.ts` packs a panda into a link and unpacks it. Anyone can write such a link: let only what is on the menu
+  through, and show the name as text.
 - `src/components/` has a folder per section with its CSS Module. Shared colors and buttons are in `src/app/globals.css`.
 - `src/lib/` holds what sections share: night, motion, timers and what is saved in the visitor's browser.
+
+## Scrolling
+
+- Movement that follows the scroll is CSS: `animation-timeline` with a named `view-timeline`, on whole elements, `transform`
+  and `opacity` only. No scroll listeners.
+- It lives inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Everyone else
+  (reduced motion, older browsers, windows under 540px tall) gets the original six tiles from the same HTML. Change
+  something in one and look at the other.
+- Name the keyframes in every `animation:` shorthand, even if a later rule sets `animation-name`: CSS Modules takes the
+  first word of a nameless one for the name. Keyframes made in TypeScript are passed in through a CSS variable.
+- `color-scheme: dark` on part of the page doesn't flip the `light-dark()` variables from `:root`. Set the color itself.
 
 ## Good to know
 
@@ -66,6 +83,6 @@ Run `pnpm install` first in a fresh checkout.
 - Visitors have pandas saved in `localStorage` (`panda` and `myPandas`), some from the original page. Keep reading old
   ones.
 - `tests/e2e/same-as-archive.spec.ts` compares each section with the archive, pixel by pixel. When you redesign a section
-  on purpose, take it off that list and say so.
+  on purpose, take it off that list and say so. It runs with reduced motion, so it sees the six tiles, not the walk.
 - Colors are `light-dark()` pairs. `.night` on `<html>` is for the few things that need more than a color change.
 - Static export means no server: no redirects, headers or cookies in Next. Headers go in `public/_headers`.

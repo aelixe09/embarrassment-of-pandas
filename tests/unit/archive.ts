@@ -86,7 +86,7 @@ export const archiveHtml = html;
 const tidy = (markup: string) => markup.replace(/>\s+</g, "><").replace(/\s+/g, " ").replaceAll(" />", "/>").trim();
 
 /* The new drawings put a <g> around each part that can move. That changes nothing you can see. */
-const PART = /^<g class="(head|face|eyes|mouth|hat|item|tail|arm arm-[lr]|ear ear-[lr])">$/;
+const PART = /^<g class="(head|face|eyes|mouth|hat|item|tail|cub|lens|arm arm-[lr]|ear ear-[lr])">$/;
 
 function withoutParts(markup: string) {
   const open: boolean[] = [];

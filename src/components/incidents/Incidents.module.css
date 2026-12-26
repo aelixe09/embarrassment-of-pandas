@@ -1,3 +1,5 @@
+/* ---- as tiles ---- */
+
 .facts {
   background: var(--green);
   color: #fff;
@@ -25,16 +27,29 @@
   color: var(--t);
   overflow: clip;
 }
-.tiles article div {
+.text {
   padding: clamp(24px, 2.8vw, 40px) clamp(16px, 2.8vw, 40px) 18px;
 }
-.tiles article p {
+.text p {
   margin-top: 10px;
 }
-.tiles article svg {
+.art {
+  position: relative;
   width: 100%;
   aspect-ratio: 480 / 340;
   overflow: hidden;
+}
+.art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backdrop,
+.company,
+.extra,
+.hours {
+  display: none;
 }
 
 @media (max-width: 1040px) {
@@ -51,4 +66,798 @@
   .tiles {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---- as a walk through the forest ----
+
+   .walk is very tall. While it scrolls by, .stage stays on screen and .strip
+   moves sideways across it. All of that is tied to the scroll position by the
+   timeline --walk, so none of it needs JavaScript, and nothing moves by itself.
+
+   Lengths along the strip are plain numbers that mean hundredths of the width
+   of the page, so that they can be divided by each other to find out when a
+   scene is on screen. */
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .facts {
+      --intro: 62;
+      --panel: 80;
+      --end: 120;
+      --travel: calc(var(--intro) + 5 * var(--panel) + var(--end) - 100);
+      /* how far to scroll for every bit of forest */
+      --pace: 0.75;
+      /* the strip has arrived, and Tofu does its thing */
+      --finale: 80lvh;
+      --ground: clamp(84px, 16lvh, 156px);
+      --lane: calc(var(--ground) * 0.26);
+      --rise: 46lvh;
+      --art: min(50cqw, 72lvh);
+      --moon-x: 38cqw;
+      --moon-y: 7lvh;
+      container-type: inline-size;
+      background: none;
+    }
+    .walk {
+      view-timeline: --walk block;
+      height: calc(100lvh + var(--travel) * var(--pace) * 1cqw + var(--finale));
+      background: #0f4437;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+      overflow: clip;
+      color: var(--ink);
+    }
+
+    /* everything that goes along with the strip */
+    .strip,
+    .land,
+    .trees {
+      animation: pass linear both;
+      animation-timeline: --walk;
+      animation-range: contain 0% contain calc(100% - var(--finale));
+      will-change: transform;
+    }
+    @keyframes pass {
+      to {
+        transform: translateX(calc(var(--travel) * var(--speed, 1) * -1cqw));
+      }
+    }
+    .strip {
+      position: relative;
+      display: flex;
+      width: calc((var(--travel) + 100) * 1cqw);
+      height: 100%;
+    }
+    .backdrop,
+    .company {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .backdrop i,
+    .company i {
+      position: absolute;
+    }
+
+    /* the sky: one time of day fades in over the other */
+    .backdrop {
+      background: linear-gradient(light-dark(#c9b1ff, #2b1c56), light-dark(#f7ecff, #61409a) 80%);
+    }
+    .noon,
+    .gold,
+    .dusk,
+    .dark {
+      inset: 0;
+      animation: appear linear both;
+      animation-timeline: --walk;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+      }
+    }
+    .noon {
+      background: linear-gradient(light-dark(#a9d8ff, #241750), light-dark(#eefaff, #563a92) 80%);
+      animation-range: contain 4% contain 20%;
+    }
+    .gold {
+      background: linear-gradient(light-dark(#dcc3ff, #20154a), light-dark(#ffe9cf, #4c3587) 80%);
+      animation-range: contain 28% contain 40%;
+    }
+    .dusk {
+      background: linear-gradient(light-dark(#c98bf0, #1c1244), light-dark(#ffc7a6, #452f7e) 80%);
+      animation-range: contain 46% contain 56%;
+    }
+    .dark {
+      background: linear-gradient(#1a1038, #4a3488 90%);
+      animation-range: contain 59% contain 68%;
+    }
+    .stars {
+      inset: 0 0 30%;
+      background: url("/art/stars-night.svg") 50% 0 / 900px 600px;
+      animation: appear linear both;
+      animation-timeline: --walk;
+      animation-range: contain 62% contain 76%;
+    }
+    :global(.night) .stars {
+      animation-range: contain -10% contain 60%;
+    }
+
+    .sun,
+    .moon {
+      left: 0;
+      top: 0;
+      width: min(30cqw, 34lvh);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      animation: set linear both;
+      animation-timeline: --walk;
+    }
+    .sun {
+      background: #fff4dd;
+      animation-range: contain 0% contain 62%;
+    }
+    :global(.night) .sun {
+      display: none;
+    }
+    @keyframes set {
+      from {
+        transform: translate(56cqw, 20lvh);
+      }
+      35% {
+        transform: translate(62cqw, 5lvh);
+      }
+      70% {
+        transform: translate(68cqw, 26lvh);
+      }
+      to {
+        transform: translate(72cqw, 125lvh) scale(1.3);
+      }
+    }
+    .moon {
+      width: min(20cqw, 20lvh);
+      background: #ffe6cc;
+      box-shadow:
+        0 0 0 22px #ffe6cc14,
+        0 0 0 52px #ffe6cc0d;
+      animation-name: rise;
+      animation-range: contain 60% contain 100%;
+    }
+    /* low among the bamboo at first: white letters pass by higher up */
+    :global(.night) .moon {
+      animation-name: wait;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes wait {
+      from {
+        transform: translate(12cqw, 46lvh);
+      }
+      85% {
+        transform: translate(34cqw, 40lvh);
+      }
+      to {
+        transform: translate(var(--moon-x), var(--moon-y));
+      }
+    }
+    @keyframes rise {
+      from {
+        transform: translate(16cqw, 80lvh);
+      }
+      50% {
+        transform: translate(calc(var(--moon-x) * 0.8), calc(var(--moon-y) * 1.3));
+      }
+      to {
+        transform: translate(var(--moon-x), var(--moon-y));
+      }
+    }
+
+    /* the forest: the further away, the slower it goes by */
+    .trees {
+      left: 0;
+      bottom: calc(var(--ground) * 0.6);
+      width: calc((100 + var(--travel) * var(--speed)) * 1cqw);
+      background: 0 100% / auto 100% repeat-x;
+    }
+    .hills {
+      --speed: 0.08;
+      height: 38lvh;
+      background-image: url("/art/hills-day.svg");
+    }
+    .far {
+      --speed: 0.24;
+      height: 46lvh;
+      background-image: url("/art/far-day.svg");
+    }
+    .near {
+      --speed: 0.5;
+      height: 55lvh;
+      background-image: url("/art/near-day.svg");
+    }
+    .hills.late,
+    :global(.night) .hills {
+      background-image: url("/art/hills-night.svg");
+    }
+    .far.late,
+    :global(.night) .far {
+      background-image: url("/art/far-night.svg");
+    }
+    .near.late,
+    :global(.night) .near {
+      background-image: url("/art/near-night.svg");
+    }
+    .late {
+      animation-name: pass, appear;
+      animation-range:
+        contain 0% contain calc(100% - var(--finale)),
+        contain 58% contain 68%;
+    }
+    :global(.night) .late {
+      display: none;
+    }
+
+    /* the ground, which turns to night halfway along */
+    .land {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc((var(--travel) + 100) * 1cqw);
+    }
+    .grass,
+    .lip {
+      --nightfall: calc((var(--intro) + 3.7 * var(--panel)) * 1cqw);
+      left: 0;
+      bottom: 0;
+      width: calc((var(--intro) + 5.1 * var(--panel)) * 1cqw);
+      height: var(--ground);
+      background: linear-gradient(
+        90deg,
+        light-dark(#86cc70, #2f7a56) var(--nightfall),
+        #2f7a56 calc(var(--nightfall) + 34cqw)
+      );
+      mask:
+        url("/art/turf-day.svg") 0 0 / 480px 40px repeat-x,
+        linear-gradient(#0000 38px, #000 39px);
+      border-top-right-radius: 16cqw 100%;
+    }
+    .lip {
+      height: calc(var(--ground) * 0.5);
+      background:
+        url("/art/flowers-day.svg") 0 16px / 900px 70px repeat-x,
+        linear-gradient(90deg, light-dark(#1f7a58, #0f4437) var(--nightfall), #0f4437 calc(var(--nightfall) + 34cqw));
+    }
+    /* beyond the hill there is only air: the sky goes on below the screen */
+    .mist {
+      right: 0;
+      bottom: 0;
+      width: calc((var(--end) + 6) * 1cqw);
+      height: 60lvh;
+      background: linear-gradient(#4a348800, #4a3488 80%);
+      mask: linear-gradient(90deg, #0000, #000 30cqw);
+    }
+    .hill {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: calc(var(--end) * 1cqw);
+      height: var(--rise);
+    }
+
+    /* leaves hang in from the ground above, until the walk starts */
+    .canopy {
+      inset: -1px 0 auto;
+      height: 120px;
+      background: url("/art/canopy-day.svg") 50% 0 / 640px 120px repeat-x;
+      animation: lift linear both;
+      animation-timeline: --walk;
+      animation-range: contain 0% contain 9%;
+    }
+    :global(.night) .canopy {
+      background-image: url("/art/canopy-night.svg");
+    }
+    @keyframes lift {
+      to {
+        transform: translateY(-100%);
+      }
+    }
+
+    /* ---- the scenes ---- */
+
+    .intro {
+      flex: none;
+      width: calc(var(--intro) * 1cqw);
+      padding-top: 19lvh;
+    }
+    .head {
+      display: block;
+      padding: 0;
+    }
+    .head h2 {
+      font-size: clamp(40px, min(6.4cqw, 11lvh), 92px);
+      line-height: 0.98;
+    }
+    .head p {
+      margin-top: 18px;
+      font-weight: 700;
+    }
+    .tiles {
+      display: flex;
+    }
+    .tiles article {
+      --from: calc((var(--intro) + var(--i) * var(--panel) - 100) / var(--travel));
+      --to: calc((var(--intro) + (var(--i) + 1) * var(--panel)) / var(--travel));
+      flex: none;
+      position: relative;
+      display: block;
+      width: calc(var(--panel) * 1cqw);
+      height: 100lvh;
+      background: none;
+      color: var(--ink);
+      overflow: visible;
+    }
+    /* by now it is night, whatever the time is for the visitor */
+    .tiles article:nth-child(n + 5) {
+      color: #f1eaff;
+    }
+    /* clear of the bamboo the horse stands in */
+    .tiles article:nth-child(5) .text {
+      left: 17cqw;
+    }
+    /* clear of the tree */
+    .tiles article:nth-child(3) .text {
+      left: calc(79cqw - var(--art) * 0.95);
+    }
+    .tiles article:last-child {
+      width: calc(var(--end) * 1cqw);
+    }
+    .text {
+      position: absolute;
+      z-index: 1;
+      left: 3cqw;
+      top: 15lvh;
+      width: min(31cqw, 460px);
+      padding: 0;
+    }
+    .text h3 {
+      font-size: clamp(30px, min(3.9cqw, 7lvh), 58px);
+      line-height: 1;
+    }
+    .text p {
+      margin-top: 16px;
+      font-size: clamp(17px, 1.45cqw, 24px);
+    }
+    .tiles article:last-child .text {
+      left: 78cqw;
+      width: min(36cqw, 520px);
+    }
+    .tiles article:last-child .art {
+      display: none;
+    }
+    .art {
+      position: absolute;
+      right: 1cqw;
+      bottom: calc(var(--ground) * 0.66);
+      width: var(--art);
+      overflow: visible;
+    }
+    .art svg {
+      content-visibility: visible;
+    }
+    .art :global(.turf) {
+      display: none;
+    }
+    .extra {
+      display: block;
+    }
+
+    /* these play while their scene crosses the screen: at 50% it is in the middle */
+    .breakfast,
+    .hours,
+    .munch,
+    .kick,
+    .sway,
+    .dream,
+    .rub,
+    .horse,
+    .sheep,
+    .hello,
+    .baa {
+      animation: sway linear both;
+      animation-timeline: --walk;
+      animation-range: contain calc((100% - var(--finale)) * var(--from)) contain
+        calc((100% - var(--finale)) * var(--to));
+    }
+
+    /* fourteen hours of breakfast */
+    .breakfast {
+      transform-origin: 50% 100%;
+      animation-name: dwindle;
+    }
+    @keyframes dwindle {
+      0%,
+      25% {
+        transform: none;
+      }
+      80%,
+      100% {
+        transform: scaleY(0.2);
+      }
+    }
+    .munch {
+      transform-origin: 50% 100%;
+      animation-name: swell;
+    }
+    @keyframes swell {
+      0%,
+      25% {
+        transform: scale(0.94, 0.97);
+      }
+      80%,
+      100% {
+        transform: scale(1.07, 1.01);
+      }
+    }
+    .hours {
+      display: block;
+      position: absolute;
+      left: -9%;
+      bottom: 0;
+      padding: 10px 18px 12px;
+      border-radius: 16px;
+      background: var(--bark);
+      color: #fff;
+      font: 400 clamp(20px, 2.2cqw, 32px) / 1.1 var(--fat);
+      white-space: nowrap;
+      rotate: -4deg;
+      counter-reset: hour var(--hour);
+      animation-name: hours;
+    }
+    .hours::before {
+      content: "Hour " counter(hour);
+    }
+    .hours::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 90%;
+      width: 14px;
+      height: 46px;
+      margin-left: -7px;
+      border-radius: 0 0 6px 6px;
+      background: var(--bark2);
+    }
+    @keyframes hours {
+      0%,
+      25% {
+        --hour: 1;
+      }
+      80%,
+      100% {
+        --hour: 14;
+      }
+    }
+
+    /* up it goes, turning around its front paws */
+    .kick {
+      transform-origin: 45.4% 90.6%;
+      animation-name: kick;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes kick {
+      0%,
+      18% {
+        transform: rotate(-84deg);
+      }
+      27% {
+        transform: rotate(-40deg);
+      }
+      33% {
+        transform: rotate(-62deg);
+      }
+      46% {
+        transform: rotate(5deg);
+      }
+      52% {
+        transform: rotate(-4deg);
+      }
+      58%,
+      100% {
+        transform: none;
+      }
+    }
+
+    .sway {
+      transform-origin: -4% 68%;
+      animation-name: sway;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes sway {
+      0%,
+      40%,
+      80% {
+        transform: rotate(-1.2deg);
+      }
+      20%,
+      60%,
+      100% {
+        transform: rotate(1.4deg);
+      }
+    }
+    .dream {
+      animation-name: dream;
+    }
+    @keyframes dream {
+      0%,
+      20% {
+        transform: translate(-6%, 18%) scale(0.8);
+        opacity: 0;
+      }
+      45%,
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(6%, -12%) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* a good rub */
+    .rub {
+      transform-origin: 48% 88%;
+      animation-name: rub;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes rub {
+      0%,
+      12% {
+        transform: translateX(-34%) rotate(-24deg);
+      }
+      26% {
+        transform: translateX(-8%) rotate(15deg);
+      }
+      38% {
+        transform: translateX(-6%) rotate(-15deg);
+      }
+      50% {
+        transform: rotate(11deg);
+      }
+      62% {
+        transform: rotate(-12deg);
+      }
+      74% {
+        transform: rotate(8deg);
+      }
+      100% {
+        transform: rotate(-4deg);
+      }
+    }
+    .horse {
+      transform-origin: 100% 100%;
+      animation-name: horse;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes horse {
+      0%,
+      20% {
+        transform: translateX(16%) rotate(5deg);
+      }
+      42%,
+      55% {
+        transform: none;
+      }
+      66% {
+        transform: rotate(-3deg);
+      }
+      100% {
+        transform: translateX(5%) rotate(2deg);
+      }
+    }
+
+    .hello,
+    .baa {
+      animation-name: pop;
+    }
+    .hello {
+      transform-origin: 55% 32%;
+      --late: 0;
+    }
+    .baa {
+      transform-origin: 80% 50%;
+      animation-name: pop-late;
+    }
+    @keyframes pop {
+      0%,
+      30% {
+        transform: scale(0);
+      }
+      38% {
+        transform: scale(1.12);
+      }
+      42%,
+      100% {
+        transform: none;
+      }
+    }
+    @keyframes pop-late {
+      0%,
+      50% {
+        transform: scale(0);
+      }
+      58% {
+        transform: scale(1.15);
+      }
+      62%,
+      100% {
+        transform: none;
+      }
+    }
+    .sheep {
+      transform-origin: 82% 96%;
+      animation-name: puzzle;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes puzzle {
+      0%,
+      36% {
+        transform: none;
+      }
+      44%,
+      50% {
+        transform: rotate(-6deg);
+      }
+      58% {
+        transform: translateY(-3%) rotate(2deg);
+      }
+      64%,
+      100% {
+        transform: none;
+      }
+    }
+
+    /* ---- Tofu ---- */
+
+    .tofu {
+      --wide: min(15cqw, 24lvh);
+      position: absolute;
+      left: calc(12.4cqw - var(--wide) / 2);
+      bottom: var(--lane);
+      width: var(--wide);
+      animation: var(--slide) linear both;
+      animation-timeline: --walk;
+      animation-range: contain calc(100% - var(--finale)) contain 100%;
+    }
+    .climb {
+      /* from where the hill reaches it */
+      --meet: calc((var(--travel) - var(--end) + 87.6) / var(--travel));
+      transform-origin: 50% 100%;
+      animation: var(--climb) linear both;
+      animation-timeline: --walk;
+      animation-range: contain calc((100% - var(--finale)) * var(--meet)) contain calc(100% - var(--finale));
+    }
+    .lean {
+      position: relative;
+      transform-origin: 50% 96%;
+      animation: var(--lean) linear both;
+      animation-timeline: --walk;
+      animation-range: contain calc(100% - var(--finale)) contain 100%;
+    }
+    /* a hop with every step, and it stops when you do */
+    .stroll {
+      animation:
+        step linear var(--steps, 30) both,
+        vanish steps(1) forwards;
+      animation-timeline: --walk;
+      animation-range:
+        contain 0% contain calc(100% - var(--finale)),
+        contain calc(100% - var(--finale) * 0.86) contain 100%;
+    }
+    .stroll svg {
+      width: 100%;
+      transform: scaleX(-1);
+    }
+    @keyframes step {
+      0%,
+      100% {
+        transform: rotate(0);
+      }
+      25% {
+        transform: translateY(-5%) rotate(-3.5deg);
+      }
+      50% {
+        transform: rotate(0);
+      }
+      75% {
+        transform: translateY(-5%) rotate(3.5deg);
+      }
+    }
+    @keyframes vanish {
+      0%,
+      100% {
+        opacity: 0;
+      }
+    }
+    .flat {
+      position: absolute;
+      left: -22%;
+      bottom: -6%;
+      width: 144%;
+      animation: show steps(1) both;
+      animation-timeline: --walk;
+      animation-range: contain calc(100% - var(--finale) * 0.86) contain 100%;
+    }
+    @keyframes show {
+      from {
+        opacity: 0;
+      }
+      0.1%,
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .facts {
+        --intro: 100;
+        --panel: 100;
+        --pace: 1.5;
+        --rise: 24lvh;
+        --art: min(100cqw, 60lvh);
+        --moon-x: 66cqw;
+        --moon-y: 39lvh;
+      }
+      .intro {
+        padding-top: 17lvh;
+      }
+      .head h2 {
+        font-size: clamp(36px, 11cqw, 76px);
+      }
+      .text,
+      .tiles article:last-child .text {
+        left: 5cqw;
+        width: min(90cqw, 520px);
+        top: 9lvh;
+      }
+      .tiles article:nth-child(3) .text {
+        left: max(5cqw, (100cqw - var(--art)) / 2 + var(--art) * 0.05);
+      }
+      .tiles article:nth-child(5) .text {
+        left: 21cqw;
+        width: min(74cqw, 520px);
+      }
+      .tiles article:last-child .text {
+        left: 25cqw;
+      }
+      .text h3 {
+        font-size: clamp(27px, 8cqw, 46px);
+      }
+      .text p {
+        margin-top: 10px;
+        font-size: clamp(16px, 2.6cqw, 21px);
+      }
+      .art {
+        right: calc((100cqw - var(--art)) / 2);
+      }
+      .tiles article:nth-child(4) .art {
+        width: calc(var(--art) * 0.84);
+        right: calc((100cqw - var(--art)) / 2 + 14cqw);
+      }
+      .hours {
+        left: 4%;
+        bottom: -4%;
+      }
+      .tofu {
+        --wide: min(24cqw, 15lvh);
+      }
+    }
+  }
+}
+
+@property --hour {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
 }

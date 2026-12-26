@@ -1,7 +1,7 @@
 import { n1, rng } from "./geometry";
 import { leaves } from "./props";
 
-const peak = (x: number, h: number, w: number, y: number, a: string, b: string) =>
+export const peak = (x: number, h: number, w: number, y: number, a: string, b: string) =>
   `<path d="M${x - w} ${y}C${x - w * 0.5} ${y} ${x - w * 0.45} ${y - h} ${x} ${y - h}S${x + w * 0.5} ${y} ${x + w} ${y}Z" fill="${a}"/><path d="M${x} ${y - h}C${x + w * 0.45} ${y - h} ${x + w * 0.5} ${y} ${x + w} ${y}H${x + w * 0.15}Q${x + w * 0.34} ${y - h * 0.36} ${x + w * 0.12} ${y - h * 0.56}Q${x + w * 0.2} ${y - h * 0.84} ${x} ${y - h}Z" fill="${b}"/>`;
 
 /**
