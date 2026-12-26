@@ -60,8 +60,22 @@ export function Shortcuts() {
         distance > 0 ? -1 : 1,
       );
     };
+    /* have the next page ready by the time somebody presses */
+    const fetched = new Set<string>();
+    const ready = (e: Event) => {
+      const a = (e.target as Element).closest?.("a");
+      if (!a || a.origin !== location.origin || a.pathname === location.pathname || fetched.has(a.pathname)) return;
+      fetched.add(a.pathname);
+      router.prefetch(a.pathname);
+    };
     document.addEventListener("click", click);
-    return () => document.removeEventListener("click", click);
+    document.addEventListener("pointerover", ready, { passive: true });
+    document.addEventListener("focusin", ready);
+    return () => {
+      document.removeEventListener("click", click);
+      document.removeEventListener("pointerover", ready);
+      document.removeEventListener("focusin", ready);
+    };
   }, [router]);
 
   return null;

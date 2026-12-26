@@ -1,0 +1,89 @@
+.shelf {
+  background: var(--wall);
+  padding-block: clamp(44px, 6vw, 88px);
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 40px;
+  align-items: end;
+}
+.note {
+  min-height: 60px;
+  padding-top: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.note .back {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 8px 18px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  row-gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row li {
+  display: grid;
+  align-content: start;
+}
+.row svg {
+  width: min(84%, 200px);
+  height: auto;
+  margin-inline: auto;
+}
+.card {
+  padding: 34px 8px 0;
+  text-align: center;
+  background: linear-gradient(#b9785c 0 5px, var(--bark) 5px 13px, var(--bark2) 13px 18px, #0000 18px);
+}
+.card h3 {
+  overflow-wrap: anywhere;
+}
+.card > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  margin-top: 4px;
+}
+.card button {
+  min-height: 44px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.empty {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  border-bottom: 18px solid var(--bark);
+  border-radius: 0 0 9px 9px;
+}
+.empty svg {
+  flex: none;
+  width: clamp(130px, 22vw, 220px);
+  height: auto;
+}
+.empty p {
+  padding-bottom: 28px;
+  max-width: 36ch;
+}
+@media (max-width: 820px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

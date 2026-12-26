@@ -3,8 +3,9 @@
 import { type CSSProperties, type FormEvent, memo, type ReactNode, useState } from "react";
 import { Drawing } from "@/components/Drawing";
 import { changeDraft, type Me, NAME_LENGTH, useDraft } from "@/lib/draft";
-import { linkTo, seated } from "@/lib/friend";
+import { seated } from "@/lib/friend";
 import { throwOnPile } from "@/lib/saved";
+import { send } from "@/lib/send";
 import { LivePanda } from "@/life/LivePanda";
 import { headOf, type Mood } from "@/panda/faces";
 import { pick } from "@/panda/geometry";
@@ -48,7 +49,8 @@ const FIELDS = [
   ["hold", "In its paws"],
 ] as const;
 
-export function Maker() {
+/** `page` is for its own page, where there is no pile to see it land on. */
+export function Maker({ page }: { page?: boolean }) {
   const { me } = useDraft();
   const [note, setNote] = useState<ReactNode>("");
   const [day, night] = EASEL[me.color];
@@ -66,29 +68,27 @@ export function Maker() {
 
   function throwIt(e: FormEvent) {
     e.preventDefault();
-    throwOnPile(seated(me));
+    setNote("");
+    const panda = seated(me);
+    if (throwOnPile(panda)) return;
+    setNote(
+      <>
+        {panda.name} is on your shelf, and also on the pile. <a href="/">Go and look</a>
+      </>,
+    );
   }
 
-  async function send() {
+  async function sendIt() {
     setNote("");
-    const url = linkTo(me);
-    const name = me.name.trim() || "Nobody";
-    try {
-      /* phones have a proper way to send something to somebody */
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-        await navigator.share({ title: `${name} is on its way`, text: `${name} would like to join your pile.`, url });
-        return;
-      }
-      await navigator.clipboard.writeText(url);
-      setNote(`Copied a link. ${name} lands on the pile of whoever opens it.`);
-    } catch (error) {
-      if ((error as Error).name === "AbortError") return; /* changed their mind */
+    const { how, url } = await send(me);
+    if (how === "copied")
+      setNote(`Copied a link. ${me.name.trim() || "Nobody"} lands on the pile of whoever opens it.`);
+    if (how === "neither")
       setNote(
         <>
           Send this link: <a href={url}>{url}</a>
         </>,
       );
-    }
   }
 
   async function save() {
@@ -135,7 +135,7 @@ export function Maker() {
       </div>
       <form className={s.form} onSubmit={throwIt}>
         <div>
-          <h2>Make one and throw it on the pile</h2>
+          {page ? <h1>The panda workshop</h1> : <h2>Make one and throw it on the pile</h2>}
           <p className={s.many}>
             {COMBINATIONS.toLocaleString("en-US")} different ones are possible. All of them blush.
           </p>
@@ -181,7 +181,7 @@ export function Maker() {
           <button type="submit" className={s.go}>
             Throw it on the pile
           </button>
-          <button type="button" className="soft" onClick={send}>
+          <button type="button" className="soft" onClick={sendIt}>
             Send it to a friend
           </button>
           <button type="button" className="soft" onClick={surprise}>
@@ -191,6 +191,11 @@ export function Maker() {
             Save picture
           </button>
         </div>
+        {!page && (
+          <a className="more" data-new="" href="/make">
+            See everyone you’ve made
+          </a>
+        )}
         <p className={`${s.note} small`} role="status">
           {note}
         </p>

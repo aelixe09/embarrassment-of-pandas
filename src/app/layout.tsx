@@ -11,7 +11,7 @@ import "@/panda/panda.css";
 import "@/life/life.css";
 
 export const metadata: Metadata = {
-  title: "Embarrassment of pandas",
+  title: { default: "Embarrassment of pandas", template: "%s | Embarrassment of pandas" },
   description:
     "A pile of cartoon pandas to poke, cuddle and feed, six true facts, a game of hide and seek, and a panda maker.",
 };
