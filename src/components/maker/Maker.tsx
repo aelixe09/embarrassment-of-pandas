@@ -1,0 +1,176 @@
+"use client";
+
+import { type CSSProperties, type FormEvent, memo, useMemo, useState } from "react";
+import { Drawing } from "@/components/Drawing";
+import { changeDraft, type Me, NAME_LENGTH, useDraft } from "@/lib/draft";
+import { throwOnPile } from "@/lib/saved";
+import { headOf, type Mood } from "@/panda/faces";
+import { pick } from "@/panda/geometry";
+import { COMBINATIONS, EASEL, MENU } from "@/panda/menu";
+import { sit } from "@/panda/poses";
+import { line } from "@/panda/svg";
+import { HATS, type Hat, HOLDS, type Hold } from "@/panda/wardrobe";
+import { NAMES } from "@/pile/cast";
+import s from "./Maker.module.css";
+import { fileName, picture } from "./picture";
+
+const NOTHING = line("M-20 55h40", "currentColor", 7);
+
+/** Each option is drawn as a small picture of itself, in the chosen color. */
+const Thumb = memo(function Thumb({
+  kind,
+  value,
+  color,
+}: {
+  kind: "mood" | "hat" | "hold";
+  value: string;
+  color: string;
+}) {
+  switch (kind) {
+    case "mood":
+      return <Drawing viewBox="-104 -112 208 160" markup={headOf(value as Mood)} />;
+    case "hat":
+      return <Drawing viewBox="-104 -136 208 160" markup={headOf("calm", HATS[value as Hat](color))} />;
+    case "hold":
+      return (
+        <Drawing
+          viewBox={value === "bamboo" ? "-84 -34 206 150" : "-70 0 140 110"}
+          markup={HOLDS[value as Hold]?.(color) ?? NOTHING}
+        />
+      );
+  }
+});
+
+const FIELDS = [
+  ["mood", "Mood"],
+  ["hat", "On its head"],
+  ["hold", "In its paws"],
+] as const;
+
+export function Maker() {
+  const { me } = useDraft();
+  const [note, setNote] = useState("");
+  const portrait = useMemo(() => sit(me), [me]);
+  const [day, night] = EASEL[me.color];
+  const change = (next: Partial<Me>) => changeDraft({ me: next });
+
+  function surprise() {
+    change({
+      mood: pick(MENU.mood)[0],
+      hat: pick(MENU.hat)[0],
+      hold: pick(MENU.hold)[0],
+      color: pick(MENU.color)[0],
+      name: pick(NAMES),
+    });
+  }
+
+  function throwIt(e: FormEvent) {
+    e.preventDefault();
+    throwOnPile({
+      ...me,
+      name: me.name.trim() || "Nobody",
+      id: Date.now(),
+      mine: 1,
+      pose: "sit",
+      r: 84,
+      lean: 0,
+      arm: "",
+    });
+  }
+
+  async function save() {
+    setNote("");
+    try {
+      const url = URL.createObjectURL(await picture(me));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName(me.name);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch {
+      setNote("Pictures can’t be saved here.");
+    }
+  }
+
+  return (
+    <section className={s.make} id="make" style={{ "--pick": day, "--dusk": night } as CSSProperties}>
+      <div className={s.easel}>
+        <div className={s.stand}>
+          <Drawing className={s.me} viewBox="-122 -136 244 262" label="Your panda" markup={portrait} />
+          <div className={s.plate}>
+            <label htmlFor="name">Name</label>
+            <input
+              id="name"
+              maxLength={NAME_LENGTH}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="done"
+              value={me.name}
+              onChange={(e) => change({ name: e.target.value })}
+              onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            />
+          </div>
+        </div>
+      </div>
+      <form className={s.form} onSubmit={throwIt}>
+        <div>
+          <h2>Make one and throw it on the pile</h2>
+          <p className={s.many}>
+            {COMBINATIONS.toLocaleString("en-US")} different ones are possible. All of them blush.
+          </p>
+        </div>
+        {FIELDS.map(([kind, legend]) => (
+          <fieldset key={kind}>
+            <legend>{legend}</legend>
+            <div className={s.opts}>
+              {MENU[kind].map(([value, label]) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name={kind}
+                    value={value}
+                    checked={me[kind] === value}
+                    onChange={() => change({ [kind]: value })}
+                  />
+                  <Thumb kind={kind} value={value} color={me.color} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>Favorite color</legend>
+          <div className={s.dots}>
+            {MENU.color.map(([value, label]) => (
+              <label key={value} style={{ "--d": value } as CSSProperties}>
+                <input
+                  type="radio"
+                  name="color"
+                  value={value}
+                  aria-label={label}
+                  checked={me.color === value}
+                  onChange={() => change({ color: value })}
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className={s.acts}>
+          <button type="submit" className={s.go}>
+            Throw it on the pile
+          </button>
+          <button type="button" className="soft" onClick={surprise}>
+            Surprise me
+          </button>
+          <button type="button" className="soft" onClick={save}>
+            Save picture
+          </button>
+        </div>
+        <p className={`${s.note} small`} role="status">
+          {note}
+        </p>
+      </form>
+    </section>
+  );
+}

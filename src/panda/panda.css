@@ -1,0 +1,46 @@
+/* Classes inside the drawings themselves (see faces.ts and butterfly.ts). */
+.lids {
+  display: none;
+}
+.blink .lids {
+  display: inline;
+}
+.blink .peepers {
+  display: none;
+}
+
+.chew {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.eating .chew {
+  animation: chew 0.3s infinite alternate;
+}
+@keyframes chew {
+  to {
+    transform: translateY(3px) scaleY(0.6);
+  }
+}
+
+.wing {
+  animation: flap 5s infinite;
+}
+.flying .wing {
+  animation: beat 0.24s infinite;
+}
+@keyframes flap {
+  0%,
+  8%,
+  16% {
+    transform: none;
+  }
+  4%,
+  12% {
+    transform: scaleX(0.3);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scaleX(0.25);
+  }
+}

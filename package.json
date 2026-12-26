@@ -1,0 +1,41 @@
+{
+  "name": "embarrassment-of-pandas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "wrangler dev",
+    "deploy": "next build && wrangler deploy",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "see": "node scripts/see.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "pixelmatch": "^7",
+    "pngjs": "^7",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

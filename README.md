@@ -15,10 +15,39 @@ A playful website about giant pandas, with a heap of fluffy cartoon ones to poke
 
 ## Run it
 
-Open `index.html` in a browser. There is nothing to install or build.
+You need [Node.js](https://nodejs.org) 22.19 or newer and [pnpm](https://pnpm.io/installation).
 
-The whole site is that one file, with its styles and script inside. The script draws every panda as SVG and runs the pile's physics, with no libraries. Pandas you make are remembered in your own browser only.
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+Then open http://localhost:3000.
+
+`pnpm build` writes the finished site to `out/`, and `pnpm preview` serves it the way Cloudflare does. `pnpm check` runs every test. The browser tests need Chromium once: `pnpm exec playwright install chromium`.
+
+## Put it online
+
+The site is static files, set up for [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) in `wrangler.jsonc`. In the Cloudflare dashboard, make a new Worker from this repository and use:
+
+| Setting | Value |
+|---|---|
+| Build command | `pnpm build` |
+| Deploy command | `pnpm exec wrangler deploy` |
+
+Every push to the main branch then goes live. To publish from your own computer instead, run `pnpm run deploy` and sign in when it asks.
+
+## How it is made
+
+Next.js and TypeScript, exported as static files. The pandas are SVG, drawn by the functions in `src/panda`, and the heap has its own small physics in `src/pile`. There are no animation or graphics libraries. Pandas you make are remembered in your own browser only.
+
+`archive/index.html` is the original site in a single file. It still works: open it in a browser. It is kept as a reference and never changes, and the tests compare the new site with it.
+
+`CLAUDE.md` has the house rules and a map of the code.
 
 ## Credits
 
-The sources for the facts are linked in the page's footer. The fonts are [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic), loaded from Google Fonts.
+The sources for the facts are linked in the page's footer. The fonts are [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic), under the Open Font License. Copies are in `src/fonts`.

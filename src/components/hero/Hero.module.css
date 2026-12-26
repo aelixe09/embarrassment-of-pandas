@@ -1,0 +1,199 @@
+.hero {
+  position: relative;
+  height: clamp(660px, 100svh, 1000px);
+  overflow: clip;
+  background: linear-gradient(var(--sky), var(--sky2) 72%);
+  isolation: isolate;
+}
+/* scenery that fills the whole stage */
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lip {
+  z-index: 5;
+}
+
+/* the sun, and at night the moon */
+.orb {
+  position: absolute;
+  left: 52%;
+  top: 9%;
+  width: min(340px, 64vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+}
+:global(.night) .orb {
+  left: 15%;
+  top: 42%;
+  width: min(150px, 22vw);
+  box-shadow:
+    0 0 0 22px #ffe6cc14,
+    0 0 0 52px #ffe6cc0d;
+}
+
+.nav {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 34px);
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: clamp(14px, 1.9vw, 16px);
+}
+.nav a {
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.nav svg {
+  width: 46px;
+  height: 42px;
+}
+.nav a,
+:global(.night) .say p {
+  text-shadow:
+    0 0 3px var(--sky),
+    0 0 6px var(--sky),
+    0 0 9px var(--sky);
+}
+
+.say {
+  text-align: center;
+  padding-top: clamp(10px, 3.4vh, 40px);
+}
+.say h1 {
+  font-size: clamp(36px, min(10.2vw, 13.5vh), 104px);
+  line-height: 0.98;
+}
+.say h1,
+.say p {
+  position: relative;
+  z-index: 3;
+  margin-inline: auto;
+}
+.say p {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: clamp(16px, 2vw, 20px);
+  max-width: 34ch;
+  line-height: 1.45;
+}
+.say div {
+  position: relative;
+  z-index: 6;
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pile {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  margin: -24px -23px;
+  z-index: 8;
+  cursor: pointer;
+}
+.fly:global(.flying) {
+  pointer-events: none;
+}
+:global(.night) .fly {
+  background: radial-gradient(closest-side, #ffd97a88, #ffd97a00);
+}
+
+/* speech bubble */
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: #fff;
+  color: #2d2733;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  padding: 8px 14px;
+  border-radius: 14px;
+  max-width: 230px;
+  opacity: 0;
+  transition: opacity 0.18s;
+  text-align: center;
+}
+.tag:global(.on) {
+  opacity: 1;
+}
+.tag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 3px;
+}
+
+.noscript {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 9;
+  max-width: none;
+  padding: 20px;
+  background: #fff;
+  color: #000;
+}
+
+@media (min-width: 561px) {
+  .say h1 {
+    font-size: clamp(46px, min(8.6vw, 13.5vh), 104px);
+  }
+}
+@media (max-width: 820px) {
+  .say div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .nav {
+    gap: 14px;
+  }
+  .nav svg {
+    width: 40px;
+    height: 38px;
+  }
+  .say div {
+    grid-template-columns: repeat(2, minmax(0, 170px));
+  }
+  .say button {
+    padding-inline: 8px;
+  }
+}
