@@ -12,6 +12,7 @@ const spots = SPOTS.map(({ tease, found, up, rear, who, front }) => ({
   up,
   drawing: (
     <Drawing
+      alive
       viewBox="0 0 240 230"
       markup={`${rear}${who ? `<g class="who"><g class="a">${who[0]}</g><g class="z">${who[1]}</g></g>` : ""}${front}`}
     />

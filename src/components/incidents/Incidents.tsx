@@ -82,7 +82,7 @@ export function Incidents() {
               <h3>{title}</h3>
               <p>{fact}</p>
             </div>
-            <Drawing viewBox="0 0 480 340" label={label} markup={SCENES[scene]} />
+            <Drawing alive viewBox="0 0 480 340" label={label} markup={SCENES[scene]} />
           </article>
         ))}
       </div>

@@ -57,7 +57,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
     <header className={s.hero} id="top" ref={hero}>
       <i className={s.orb} />
       <Drawing className={s.fill} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" markup={HILLS} />
-      <svg className={s.fill} data-stage="sides" aria-hidden="true" />
+      <svg className={s.fill} data-stage="sides" data-alive="" aria-hidden="true" />
       <svg className={s.fill} data-stage="slope" aria-hidden="true" />
       {children}
       <div className={`${s.say} pad`}>

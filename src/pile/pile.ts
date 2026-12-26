@@ -2,13 +2,17 @@ import { calm } from "@/lib/motion";
 import { isNight, onNightChange, setNight } from "@/lib/night";
 import { savedPandas } from "@/lib/saved";
 import { type TimerId, Timers } from "@/lib/timers";
+import { Figure } from "@/life/figure";
+import { type State, YAWN } from "@/life/moves";
 import { clamp, n1, pick, rng } from "@/panda/geometry";
 import type { Arm } from "@/panda/poses";
 import { heart } from "@/panda/props";
+import { line } from "@/panda/svg";
 import { HOLDS, type Hold } from "@/panda/wardrobe";
 import { Butterfly } from "./butterfly";
-import { ATE, headroom, LOVED, newcomer, type Panda, portrait, SAID, type State } from "./cast";
+import { ATE, headroom, LOVED, newcomer, type Panda, posture, SAID } from "./cast";
 import { land } from "./land";
+import { Life } from "./life";
 import { type Body, body, TICK, World } from "./world";
 
 /* The pile on the page. React renders the stage once; from then on this class
@@ -17,8 +21,8 @@ import { type Body, body, TICK, World } from "./world";
 
 export type Actor = Body & {
   el: HTMLElement;
-  svg: SVGSVGElement;
-  /** What it was last drawn doing. Empty forces a redraw. */
+  figure: Figure;
+  /** What it was last seen doing. Empty makes the next look count as new. */
   state: State | "";
   /** Doing something until `until`, and not to be redrawn meanwhile. */
   busy: boolean;
@@ -30,6 +34,7 @@ export type Actor = Body & {
   z: number;
   love?: TimerId;
   calm?: TimerId;
+  peek?: TimerId;
 };
 
 export type Stage = {
@@ -78,6 +83,10 @@ type Gesture = {
 
 const FULL = 44;
 
+/** Seconds per frame. Above the first, movement is simplified until it is below the second again. */
+const TOO_SLOW = 0.027;
+const FINE = 0.02;
+
 const make = (className: string, viewBox: string, markup: string) => {
   const el = document.createElement("i");
   el.className = className;
@@ -89,11 +98,16 @@ export class Pile {
   readonly world = new World<Actor>();
   readonly hero: HTMLElement;
   nose: readonly [number, number] = [0, 0];
+  /** Scrolled out of sight. */
+  away = false;
 
   private timers = new Timers();
   private off = new AbortController();
   private cleanups: (() => void)[] = [];
-  private butterfly: Butterfly;
+  private life: Life;
+  private pace = 1 / 60;
+  private simple = false;
+  readonly butterfly: Butterfly;
   private snacks: Snack[] = [];
   private gesture: Gesture | null = null;
   private told: { b: Actor; up: number; timer: TimerId } | null = null;
@@ -113,6 +127,7 @@ export class Pile {
     this.night();
     this.fill();
     this.butterfly = new Butterfly(stage.fly, stage.title, this, this.timers);
+    this.life = new Life(this, this.timers, this.off.signal);
 
     if (!this.still) this.timers.later(500, () => this.latecomers());
     document.fonts?.ready.then(() => {
@@ -140,6 +155,13 @@ export class Pile {
     });
     watch.observe(this.hero);
     this.cleanups.push(() => watch.disconnect());
+    /* nobody breathes, blinks or yawns while the pile is off screen */
+    const seen = new IntersectionObserver((entries) => {
+      this.away = !entries[entries.length - 1].isIntersecting;
+      stage.pile.classList.toggle("resting", this.away);
+    });
+    seen.observe(this.hero);
+    this.cleanups.push(() => seen.disconnect());
   }
 
   destroy() {
@@ -147,6 +169,7 @@ export class Pile {
     this.timers.stop();
     cancelAnimationFrame(this.raf);
     for (const fn of this.cleanups) fn();
+    for (const b of this.world.bodies) b.figure.destroy();
     this.stage.pile.textContent = "";
   }
 
@@ -177,6 +200,7 @@ export class Pile {
       (o, i, list) => list.findIndex((p) => p.id === o.id) === i,
     );
     stage.pile.textContent = "";
+    for (const b of world.bodies) b.figure.destroy();
     world.heap(under, mine, this.still ? 0 : 3, (o, x, y) => this.actor(o, x, y));
     for (const b of world.bodies) {
       this.look(b, "rest");
@@ -209,10 +233,12 @@ export class Pile {
     el.className = "p";
     el.style.width = `${n1(b.r * 2.37)}px`;
     el.style.height = `${n1(b.r * 2.546)}px`;
+    el.style.setProperty("--breath", `${n1(1.5 + Math.random() * 0.6)}s`);
+    el.style.setProperty("--late", `${n1(-3 * Math.random())}s`);
     el.innerHTML = '<svg viewBox="-115 -128 230 247"></svg>';
     return Object.assign(b, {
       el,
-      svg: el.firstChild as SVGSVGElement,
+      figure: new Figure(el.firstChild as SVGSVGElement),
       state: "" as const,
       busy: false,
       until: 0,
@@ -231,7 +257,10 @@ export class Pile {
     if (this.still) {
       this.world.settle(500);
       this.paint();
-    } else this.wake();
+    } else {
+      this.life.follow(b);
+      this.wake();
+    }
     this.count();
     return b;
   }
@@ -240,6 +269,7 @@ export class Pile {
     this.world.bodies.splice(this.world.bodies.indexOf(b), 1);
     this.count();
     b.el.classList.add("gone");
+    b.figure.destroy();
     this.timers.later(320, () => b.el.remove());
   }
 
@@ -260,13 +290,26 @@ export class Pile {
     this.reports.count(this.world.bodies.length);
   }
 
+  /** Something happened at this spot, so those nearby look. */
+  noticed(x: number, y: number) {
+    this.life.notice(() => [x, y], 1800, 300);
+  }
+
   /* ---- drawing ---- */
 
-  /** Redraw a panda for what is happening to it. */
-  private look(b: Actor, state: State) {
+  /** Have a panda look the way things are for it. */
+  private look(b: Actor, state: State, instant = this.still || this.simple) {
     if (b.state === state) return;
     b.state = state;
-    b.svg.innerHTML = portrait(b.o, state, { shy: b.shy, snack: b.snack, night: isNight() });
+    b.el.dataset.state = state;
+    b.figure.show(posture(b.o, state, { shy: b.shy, snack: b.snack, night: isNight() }), instant);
+  }
+
+  /** Swinging arms are lovely, but not worth a stutter. */
+  private keepPace(dt: number) {
+    this.pace += (dt - this.pace) * 0.1;
+    const simple = this.pace > (this.simple ? FINE : TOO_SLOW);
+    this.simple = simple;
   }
 
   private paint() {
@@ -297,6 +340,7 @@ export class Pile {
     const { world, butterfly } = this;
     const dt = Math.min(0.034, (t - this.lastFrame) / 1000 || 0.016);
     this.lastFrame = t;
+    this.keepPace(dt);
     for (this.lag += dt; this.lag >= TICK; this.lag -= TICK) world.step(TICK);
     this.paint();
     let busy = !!world.held;
@@ -348,14 +392,23 @@ export class Pile {
     this.stage.news.textContent = text;
   }
 
-  /** A heart floats up beside a panda's head, left and right in turn, so the speech bubble doesn't cover it. */
-  private puff(b: Actor) {
+  /** Something floats up beside a panda's head, left and right in turn, so the speech bubble doesn't cover it. */
+  private float(b: Actor, className: string, markup: string, ms: number) {
     this.side = -this.side;
     const { side } = this;
-    const h = make("puff", "-20 -18 40 36", heart(pick(["#7a3bdc", "#b794f6", "#d38cff"]), 1.05));
-    h.style.cssText = `left:${n1(b.x + side * b.r * (0.5 + Math.random() * 0.45))}px;top:${n1(b.y - b.r * 0.8)}px;--dx:${Math.round(side * (12 + Math.random() * 34))}px`;
-    this.stage.pile.append(h);
-    this.timers.later(1300, () => h.remove());
+    const el = make(className, "-20 -18 40 36", markup);
+    el.style.cssText = `left:${n1(b.x + side * b.r * (0.5 + Math.random() * 0.45))}px;top:${n1(b.y - b.r * 0.8)}px;--dx:${Math.round(side * (12 + Math.random() * 34))}px`;
+    this.stage.pile.append(el);
+    this.timers.later(ms, () => el.remove());
+  }
+
+  private puff(b: Actor) {
+    this.float(b, "puff", heart(pick(["#7a3bdc", "#b794f6", "#d38cff"]), 1.05), 1300);
+  }
+
+  /** A sleeper's z. */
+  snore(b: Actor) {
+    this.float(b, "snore", line("M-9-10H9L-9 10H9", "var(--ink)", 5.5), 2900);
   }
 
   /* ---- things that happen to them ---- */
@@ -368,14 +421,21 @@ export class Pile {
 
   /** Keep a panda busy for a while. Then it goes back to what it was doing. */
   private act(b: Actor, state: State, ms: number, text?: string | false) {
+    this.timers.clear(b.calm);
+    this.timers.clear(b.peek);
     b.busy = true;
     b.until = performance.now() + ms;
     b.state = "";
     b.el.classList.toggle("eating", state === "eat");
     this.look(b, state);
     if (text) this.tell(b, `${b.o.name} ${text}`);
-    if (this.still) this.calmLater(b, ms);
+    /* a yawn moves nobody, so the physics can stay asleep */
+    if (this.still || state === "yawn") this.calmLater(b, ms);
     else this.wake();
+  }
+
+  yawn(b: Actor) {
+    this.act(b, "yawn", YAWN);
   }
 
   private calmLater(b: Actor, ms: number) {
@@ -387,6 +447,11 @@ export class Pile {
     b.shy = pick(["hide", "cheek", "hide"]);
     this.act(b, "poked", 2100, ++this.pokes === 2 ? "needs a cuddle. Press and hold." : pick(SAID));
     if (this.still) return;
+    /* is it over? */
+    if (b.shy === "hide")
+      b.peek = this.timers.later(1300, () => {
+        if (b.state === "poked") this.look(b, "peek");
+      });
     b.vy -= 430 * this.world.unit;
     b.vx += (Math.random() - 0.5) * 160;
     b.sv -= 1.4;
@@ -505,6 +570,7 @@ export class Pile {
       });
     });
     this.announce(`Snacks for ${lucky.length}.`);
+    this.life.notice(() => this.nose, 700); /* everyone looks at who is throwing */
     if (!this.still) this.wake();
   }
 
@@ -512,6 +578,7 @@ export class Pile {
     const turn = () => {
       setNight(!isNight());
       this.announce(isNight() ? "Everyone is asleep." : "Everyone is up.");
+      if (!isNight()) this.life.morning();
     };
     if (this.still || !document.startViewTransition) turn();
     else document.startViewTransition(turn).ready.catch(() => {});
@@ -544,7 +611,7 @@ export class Pile {
     for (const b of this.world.bodies) {
       const state = b.busy && b.state ? b.state : "rest";
       b.state = "";
-      this.look(b, state);
+      this.look(b, state, true);
     }
   }
 

@@ -15,7 +15,7 @@ export function Hero() {
     <HeroStage>
       <nav className={s.nav} aria-label="Main">
         <a href="#top" aria-label="Back to the pile">
-          <Drawing viewBox="-104 -112 208 160" markup={headOf("calm")} />
+          <Drawing alive viewBox="-104 -112 208 160" markup={headOf("calm")} />
         </a>
         {LINKS.map(([href, text]) => (
           <a key={href} href={href}>

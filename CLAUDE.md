@@ -18,6 +18,9 @@ App Router and TypeScript, exported as static files and served by Cloudflare.
    - Anything that repeats stops when it is off screen or the tab is hidden.
    - With reduced motion, everything still works and nothing travels. Use `calm()` and `play()` from `src/lib/motion.ts`.
    - Painting is the bottleneck, not JavaScript: the hero has over 5,000 SVG nodes. Think before adding more.
+   - Never put a CSS animation or `element.animate()` on a part inside an `<svg>`. Each start and stop makes Chrome work
+     out the layers of the whole page again. Set the part's `transform` with `keepMoving()` from `src/lib/tween.ts`, and
+     return `"slowly"` for gentle movements. A whole `<svg>` may use CSS.
 5. **It works for everyone:** by keyboard, with a screen reader, on a 320px phone, by day and by night.
 6. The shop is for later. Don't build towards it yet.
 
@@ -40,8 +43,12 @@ Run `pnpm install` first in a fresh checkout.
 
 - `src/panda/` draws pandas. Plain functions that take a description and return SVG markup. No React and no DOM, so they
   run at build time, in the browser and in tests. To add a hat, mood or snack, use the `new-panda-part` skill.
+- `src/life/` makes drawings move. `figure.ts` is a panda that finds its own way from one look to the next, `moves.ts` has
+  the joints and every movement, `gaze.ts` is eyes that follow things, `LivePanda.tsx` is a figure for React, and
+  `Onlookers.tsx` lets drawings marked `alive` blink, watch the cursor and flick an ear.
 - `src/pile/` is the heap. `world.ts` is the physics (pure), `cast.ts` is who they are and what they say, `land.ts` draws
-  the hollow they sit in, `pile.ts` moves them on the page, and `butterfly.ts` is the butterfly.
+  the hollow they sit in, `pile.ts` moves them on the page, `life.ts` is what they do when left alone (look around, yawn,
+  snore), and `butterfly.ts` is the butterfly.
 - `src/components/` has a folder per section with its CSS Module. Shared colors and buttons are in `src/app/globals.css`.
 - `src/lib/` holds what sections share: night, motion, timers and what is saved in the visitor's browser.
 
@@ -50,7 +57,10 @@ Run `pnpm install` first in a fresh checkout.
 - `Drawing` is how SVG markup gets into React. Never pass it anything a visitor typed.
 - React renders the hero once and `Pile` owns what is inside it. Don't let React render individual pandas: they move on
   every frame.
-- Class names inside drawings (`.lids`, `.who`, `.chew`) are global. CSS Modules reach them with `:global()`.
+- Drawings in `main` have `content-visibility: auto`, which makes every frame on the page much cheaper. It cuts off
+  whatever sticks out of the `viewBox` by more than 90px, and it puts the drawing on top of elements that come before it,
+  so an invisible input under a drawing needs a `z-index`. Opt out in the section's CSS Module where that shows.
+- Class names inside drawings (`.lids`, `.who`, `.chew`, `.head`, `.face`, `.ear`, `.arm`) are global. CSS Modules reach them with `:global()`.
 - The first pile is the same on every visit because its randomness is seeded. Adding, removing or reordering a call to
   `random()` in `cast.ts` or `world.ts` changes it.
 - Visitors have pandas saved in `localStorage` (`panda` and `myPandas`), some from the original page. Keep reading old

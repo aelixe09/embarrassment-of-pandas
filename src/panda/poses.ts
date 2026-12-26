@@ -1,7 +1,7 @@
-import { face, headOf, type Mood } from "./faces";
+import { ears, headOf, type Mood } from "./faces";
 import { type Curve, fur, limb, ring } from "./geometry";
 import { black, leg, torso } from "./parts";
-import { FUR, put, SHD, shape, use } from "./svg";
+import { FUR, part, put, SHD, shape, use } from "./svg";
 import { HATS, type Hat, HOLDS, type Hold } from "./wardrobe";
 
 export const ARMS = {
@@ -11,6 +11,10 @@ export const ARMS = {
   cheek: [-62, 58, -92, 38, -60, 17],
   hide: [-62, 56, -96, 22, -42, -20],
   hug: [-64, 50, -88, 70, -43, 57],
+  /* looking over its paws */
+  peek: [-62, 56, -98, 34, -46, 3],
+  /* a good stretch, for yawning */
+  stretch: [-62, 50, -112, 46, -116, 4],
 } satisfies Record<string, Curve>;
 
 export type Arm = keyof typeof ARMS;
@@ -33,26 +37,33 @@ export const mirror = (curve: Curve): Curve => {
   return [-x0, y0, -cx, cy, -x1, y1];
 };
 
-const arms = (k: Arm) => leg(ARMS[k], 31) + leg(mirror(ARMS[k]), 32);
-const ears = use("ear", -66, -80) + use("ear", 66, -80, 0, -1, 1);
-const IN_FRONT: readonly Arm[] = ["up", "cheek", "hide", "hug"];
+/** Both arms, given the curve of the left one. */
+export const armPair = (curve: Curve) => [leg(curve, 31), leg(mirror(curve), 32)] as const;
+
+const arms = (k: Arm) => {
+  const [left, right] = armPair(ARMS[k]);
+  return part("arm arm-l", left) + part("arm arm-r", right);
+};
+const IN_FRONT: readonly Arm[] = ["up", "cheek", "hide", "hug", "peek", "stretch"];
+
+/** Which way a sitting panda's arms go. */
+export const armOf = ({ hold = "none", arm }: Look): Arm => arm || (HOLDS[hold] ? "hug" : "rest");
+export const armsInFront = (look: Look) => IN_FRONT.includes(armOf(look));
 
 /* Whole pandas. They all fit the box -115 -128 230 247. */
 
-export function sit({ mood = "calm", hat = "none", hold = "none", arm, color = GRAPE }: Look = {}) {
+export function sit(look: Look = {}) {
+  const { mood = "calm", hat = "none", hold = "none", color = GRAPE } = look;
   const item = HOLDS[hold];
-  const k = arm || (item ? "hug" : "rest");
-  const front = IN_FRONT.includes(k);
+  const k = armOf(look);
+  const front = armsInFront(look);
   return [
-    ears,
     use("belly"),
     use("foot", -52, 95, -16),
     use("foot", 52, 95, 16),
     front ? "" : arms(k),
-    use("head"),
-    face(mood),
-    HATS[hat](color),
-    item && k === "hug" ? item(color) : "",
+    headOf(mood, HATS[hat](color)),
+    item && k === "hug" ? part("item", item(color)) : "",
     front ? arms(k) : "",
   ].join("");
 }
@@ -60,14 +71,11 @@ export function sit({ mood = "calm", hat = "none", hold = "none", arm, color = G
 /** Seen from behind, tail and all. */
 export const back = ({ hat = "none", color = GRAPE }: Look = {}) =>
   [
-    ears,
-    use("head"),
-    HATS[hat](color),
+    part("head", ears + use("head") + part("hat", HATS[hat](color))),
     black(ring(-60, 94, 27, 20, 20), 6),
     black(ring(60, 94, 27, 20, -20), 7),
     use("belly", 0, -2, 0, 1.12),
-    shape(fur(ring(3, 104, 20, 16), 4, 8, 6), SHD),
-    shape(fur(ring(0, 100, 19, 16), 4, 8, 6), FUR),
+    part("tail", shape(fur(ring(3, 104, 20, 16), 4, 8, 6), SHD) + shape(fur(ring(0, 100, 19, 16), 4, 8, 6), FUR)),
   ].join("");
 
 /** Curled up asleep. */
@@ -143,3 +151,7 @@ export const climb = (mood: Mood) =>
     leg([-40, 20, 10, 34, 36, 4], 7, 36, 34),
     leg([-34, 84, 14, 96, 38, 66], 8, 42, 36),
   ].join("");
+
+/** The ways a panda can be in the pile. */
+export const POSES = { sit, back, curl, loaf };
+export type Pose = keyof typeof POSES;

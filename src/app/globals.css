@@ -91,6 +91,15 @@ svg {
   overflow: visible;
 }
 
+/* Drawings that are off screen are not drawn. Without this, every panda that
+   blinks makes the browser go through all the shapes on the page. It also cuts
+   off whatever sticks out of a picture by more than the margin. A drawing that
+   needs more room has to opt out with content-visibility: visible. */
+:where(main svg[viewBox]) {
+  content-visibility: auto;
+  overflow-clip-margin: 90px;
+}
+
 button {
   font: inherit;
   font-weight: 700;

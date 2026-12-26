@@ -109,6 +109,7 @@ export class Butterfly {
     el.hidden = false;
     if (pile.still) return;
     el.classList.add("flying");
+    pile.noticed(to.x, to.y);
     const path = Array.from({ length: n }, (_, i) => {
       const p = i / n;
       const arc = Math.sin(p * Math.PI);

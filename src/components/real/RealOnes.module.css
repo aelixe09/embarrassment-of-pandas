@@ -79,6 +79,7 @@
 .peek {
   width: 100%;
   height: auto;
+  aspect-ratio: 720 / 404;
   transform-origin: 50% 100%;
 }
 .boop,

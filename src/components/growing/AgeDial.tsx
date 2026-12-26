@@ -22,6 +22,7 @@ export function AgeDial() {
         <p className={s.what}>{what}</p>
       </div>
       <Drawing
+        alive
         className={s.stage}
         viewBox="0 0 760 390"
         label="A panda cub next to its mother, drawn roughly to scale"

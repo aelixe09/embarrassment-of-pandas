@@ -20,6 +20,9 @@ export const oval = (x: number, y: number, rx: number, ry: number, fill: string,
 export const put = (x: number, y: number, rot: number, scale: number, markup: string) =>
   `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">${markup}</g>`;
 
+/** Name a part, so that it can move on its own. The movements are in src/life. */
+export const part = (name: string, markup: string) => (markup ? `<g class="${name}">${markup}</g>` : "");
+
 /** Reuse one of the shared shapes in parts.ts. */
 export const use = (id: string, x = 0, y = 0, rot = 0, sx = 1, sy = sx) =>
   `<use href="#${id}" transform="translate(${x} ${y}) rotate(${rot}) scale(${sx} ${sy})"/>`;

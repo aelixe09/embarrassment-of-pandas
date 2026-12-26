@@ -15,6 +15,8 @@ description: Photograph the panda site and look at it, by day and night, on desk
 | Everything, before finishing    | `pnpm see --all`                                                          |
 | A phone at night                | `pnpm see hero --phone --night`                                           |
 | Movement                        | `pnpm see hero --frames 6 --every 120`                                    |
+| What a poke or cuddle does      | `pnpm see hero --poke --frames 6` or `--hold`                             |
+| What a button does              | `pnpm see hero --press "Feed them" --frames 6`                            |
 | Small details                   | `pnpm see maker --zoom 3`                                                 |
 | A particular panda in the maker | `pnpm see maker --panda hat=frog,mood=shy`                                |
 | What the original looked like   | `pnpm see hero --archive`                                                 |

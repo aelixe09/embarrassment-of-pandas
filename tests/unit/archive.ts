@@ -83,7 +83,26 @@ export const archive = run();
 export const archiveHtml = html;
 
 /** Line breaks and indentation between tags are not part of a drawing. */
-const squash = (markup: string) => markup.replace(/>\s+</g, "><").replace(/\s+/g, " ").replaceAll(" />", "/>").trim();
+const tidy = (markup: string) => markup.replace(/>\s+</g, "><").replace(/\s+/g, " ").replaceAll(" />", "/>").trim();
+
+/* The new drawings put a <g> around each part that can move. That changes nothing you can see. */
+const PART = /^<g class="(head|face|eyes|mouth|hat|item|tail|arm arm-[lr]|ear ear-[lr])">$/;
+
+function withoutParts(markup: string) {
+  const open: boolean[] = [];
+  return markup.replace(/<g[^>]*>|<\/g>/g, (tag) => {
+    if (tag === "</g>") return open.pop() ? "" : tag;
+    const part = PART.test(tag);
+    if (!tag.endsWith("/>")) open.push(part);
+    return part ? "" : tag;
+  });
+}
+
+/* The original draws the ears before the body, and the new drawings together with the head. They never touch the body. */
+const EARS =
+  /((?:<use href="#ear"[^>]*\/>){2})(<use href="#belly"(?:(?!<use href="#(?:ear|head)").)*)(?=<use href="#head")/g;
+
+const squash = (markup: string) => withoutParts(tidy(markup)).replace(EARS, "$2$1");
 
 /** Where two drawings first differ, or null if they are the same. Whole drawings are too long to print. */
 export function difference(ours: string, theirs: string) {

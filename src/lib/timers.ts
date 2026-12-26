@@ -19,6 +19,14 @@ export class Timers {
     this.ids.delete(id);
   }
 
+  /** Run `fn` again and again. The pause is worked out anew each time. */
+  every(pause: () => number, fn: () => void) {
+    this.later(pause(), () => {
+      fn();
+      this.every(pause, fn);
+    });
+  }
+
   stop() {
     for (const id of this.ids) clearTimeout(id);
     this.ids.clear();

@@ -12,6 +12,7 @@
   align-self: start;
 }
 .stage {
+  content-visibility: visible; /* the bamboo is taller than the picture */
   grid-column: 2;
   grid-row: 1 / 3;
   width: 100%;

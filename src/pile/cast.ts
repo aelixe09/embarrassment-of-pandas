@@ -1,12 +1,11 @@
+import type { Posture } from "@/life/figure";
+import type { State } from "@/life/moves";
 import type { Mood } from "@/panda/faces";
 import { pick, type Random } from "@/panda/geometry";
-import { type Arm, back, curl, type Look, loaf, sit } from "@/panda/poses";
+import type { Arm, Look, Pose } from "@/panda/poses";
 import type { Hat, Hold } from "@/panda/wardrobe";
 
 /* Who is in the pile, what they say, and how they look while things happen to them. */
-
-export const POSES = { sit, back, curl, loaf };
-export type Pose = keyof typeof POSES;
 
 export type Panda = Required<Look> & {
   name: string;
@@ -127,23 +126,34 @@ export function newcomer(taken: readonly Panda[], random: Random = Math.random):
   return panda;
 }
 
-export type State = "rest" | "air" | "poked" | "love" | "eat";
-
-/** Draw a panda for what is happening to it. Pandas the visitor made stay up at night. */
-export function portrait(o: Panda, state: State, { shy, snack, night }: { shy: Arm; snack: Hold; night: boolean }) {
+/** How a panda sits or lies for what is happening to it. Pandas the visitor made stay up at night. */
+export function posture(
+  o: Panda,
+  state: State,
+  { shy, snack, night }: { shy: Arm; snack: Hold; night: boolean },
+): Posture {
   const asleep = night && !o.mine;
+  const { hat, color } = o;
+  const sitting = (look: Look): Posture => ({ pose: "sit", look: { hat, color, ...look }, state });
   switch (state) {
     case "air":
-      return sit({ ...o, hold: "none", mood: "delighted", arm: "up" });
+      return sitting({ mood: "delighted", arm: "up" });
     case "poked":
-      return sit({ ...o, hold: "none", mood: "mortified", arm: shy });
+      return sitting({ mood: "mortified", arm: shy });
+    case "peek":
+      return sitting({ mood: "shy", arm: "peek" });
     case "love":
-      return sit({ ...o, hold: "none", mood: "bliss", arm: "lap" });
+      return sitting({ mood: "bliss", arm: "lap" });
     case "eat":
-      return sit({ ...o, hold: snack, mood: asleep ? "nibbling" : "munching", arm: "" });
-    case "rest":
-      if (!asleep || o.pose === "curl" || o.pose === "back") return POSES[o.pose](o);
-      return POSES[o.pose]({ ...o, mood: "sleepy", arm: "lap" });
+      return sitting({ mood: asleep ? "nibbling" : "munching", hold: snack });
+    case "yawn":
+      if (o.pose !== "sit") return { pose: o.pose, look: { hat, color, mood: "yawning" }, state };
+      return sitting({ mood: "yawning", hold: o.hold, arm: o.hold === "none" ? "stretch" : "" });
+    case "rest": {
+      const { pose, mood, hold, arm } = o;
+      if (!asleep || pose === "curl" || pose === "back") return { pose, look: { hat, color, mood, hold, arm } };
+      return { pose, look: { hat, color, hold, mood: "sleepy", arm: "lap" } };
+    }
   }
 }
 

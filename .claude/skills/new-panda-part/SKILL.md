@@ -29,6 +29,14 @@ A snack also goes in the list in `feed()` in `src/pile/pile.ts` if it should be 
   `src/components/maker/picture.ts` as well, or it will be missing from saved pictures.
 - A tall hat needs a place in `headroom()` in `cast.ts`, or the speech bubble will cover it.
 
+## Letting it move
+
+- Hats and things to hold move by themselves: `headOf` and `POSES` wrap them in `.hat` and `.item`, a hat drops on and an
+  item pops up when it changes. They turn around their joint in `JOINTS` in `src/life/moves.ts`.
+- A new mood with closed eyes goes in `ASLEEP` in `src/life/figure.ts`, or the panda will look around with its eyes shut.
+- New arms are one curve in `ARMS` in `poses.ts`, with the same points in the same order as the others. That is what lets
+  one position swing into the next.
+
 ## Checking it
 
 1. `pnpm see maker --zoom 3` shows the thumbnail. `pnpm see maker --panda hat=<name>` shows it being worn. Look at both,

@@ -4,6 +4,8 @@
      pnpm see --all                    desktop and phone, day and night, and with reduced motion
      pnpm see hero --phone --night     one combination
      pnpm see hero --frames 6          a strip of 6 moments, to judge movement
+     pnpm see hero --press "Feed them" --frames 6      press a button first
+     pnpm see hero --poke --frames 6   poke a panda first (or --hold one)
      pnpm see maker --zoom 3           larger, for small details
      pnpm see maker --panda hat=frog   put this panda in the maker
      pnpm see hero --archive           the original page instead
@@ -40,6 +42,9 @@ const { values: flags, positionals } = parseArgs({
     archive: { type: "boolean" },
     frames: { type: "string", default: "1" },
     every: { type: "string", default: "150" },
+    press: { type: "string" },
+    poke: { type: "boolean" },
+    hold: { type: "boolean" },
     zoom: { type: "string", default: "1" },
     panda: { type: "string", default: "" },
     url: { type: "string", default: "http://localhost:3000" },
@@ -85,6 +90,27 @@ const installed = "/opt/pw-browsers/chromium";
 const browser = await chromium.launch(existsSync(installed) ? { executablePath: installed } : {});
 mkdirSync("shots", { recursive: true });
 
+/** Do something to the page, so that the next pictures show what comes of it. */
+async function react(page) {
+  if (flags.press) await page.getByRole("button", { name: flags.press }).click({ noWaitAfter: true });
+  if (!flags.poke && !flags.hold) return;
+  const at = await page.locator(".p").evaluateAll((all) => {
+    const middle = (el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2, size: r.width };
+    };
+    return all
+      .filter((el) => el.querySelector(".arm"))
+      .map((el) => ({ el, ...middle(el) }))
+      .filter(({ el, x, y }) => document.elementFromPoint(x, y)?.closest(".p") === el)
+      .sort((a, b) => b.size - a.size)
+      .map(({ x, y }) => ({ x, y }))[0];
+  });
+  await page.mouse.move(at.x, at.y);
+  await page.mouse.down();
+  if (flags.poke) await page.mouse.up();
+}
+
 async function visit({ size, night, still }) {
   const page = await browser.newPage({
     viewport: SIZES[size],
@@ -108,6 +134,7 @@ async function visit({ size, night, still }) {
     const section = page.locator(SECTIONS[name]).first();
     await section.scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
+    await react(page);
     const shots = [];
     for (let i = 0; i < frames; i++) {
       if (i) await page.waitForTimeout(Number(flags.every));

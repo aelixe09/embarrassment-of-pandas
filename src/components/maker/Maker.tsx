@@ -1,13 +1,13 @@
 "use client";
 
-import { type CSSProperties, type FormEvent, memo, useMemo, useState } from "react";
+import { type CSSProperties, type FormEvent, memo, useState } from "react";
 import { Drawing } from "@/components/Drawing";
 import { changeDraft, type Me, NAME_LENGTH, useDraft } from "@/lib/draft";
 import { throwOnPile } from "@/lib/saved";
+import { LivePanda } from "@/life/LivePanda";
 import { headOf, type Mood } from "@/panda/faces";
 import { pick } from "@/panda/geometry";
 import { COMBINATIONS, EASEL, MENU } from "@/panda/menu";
-import { sit } from "@/panda/poses";
 import { line } from "@/panda/svg";
 import { HATS, type Hat, HOLDS, type Hold } from "@/panda/wardrobe";
 import { NAMES } from "@/pile/cast";
@@ -50,7 +50,6 @@ const FIELDS = [
 export function Maker() {
   const { me } = useDraft();
   const [note, setNote] = useState("");
-  const portrait = useMemo(() => sit(me), [me]);
   const [day, night] = EASEL[me.color];
   const change = (next: Partial<Me>) => changeDraft({ me: next });
 
@@ -96,7 +95,15 @@ export function Maker() {
     <section className={s.make} id="make" style={{ "--pick": day, "--dusk": night } as CSSProperties}>
       <div className={s.easel}>
         <div className={s.stand}>
-          <Drawing className={s.me} viewBox="-122 -136 244 262" label="Your panda" markup={portrait} />
+          <LivePanda
+            className={s.me}
+            viewBox="-122 -136 244 262"
+            label="Your panda"
+            mood={me.mood}
+            hat={me.hat}
+            hold={me.hold}
+            color={me.color}
+          />
           <div className={s.plate}>
             <label htmlFor="name">Name</label>
             <input

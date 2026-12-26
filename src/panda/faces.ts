@@ -1,6 +1,6 @@
 import { n1 } from "./geometry";
 import { star } from "./props";
-import { INK, line, oval, plump, put, use } from "./svg";
+import { INK, line, oval, part, plump, put, use } from "./svg";
 
 export const both = (f: (x: number) => string) => f(-37) + f(37);
 const lids = both((x) => line(`M${x - 10.5}-27q10.5 11 21 0`, "#fff", 4.6));
@@ -29,6 +29,8 @@ export const eyes = {
     eyes.open() +
     both((x) => `<path d="M${x + Math.sign(x) * 11}-19q-7 10-7 15a7 7 0 0 0 14 0q0-5-7-15z" fill="#a5dcf2"/>`),
   dizzy: () => both((x) => put(x, -27, 0, 1, line(swirl, "#fff", 3.2))),
+  /* shut so tight that a tear comes out */
+  yawn: () => lids + [-1, 1].map((s) => oval(s * 57, -17, 3.6, 5, "#a5dcf2", s * -20)).join(""),
 };
 const lip = line("M0-1v4M-12 2q6 9.5 12 1q6 8.5 12-1", INK, 3.6);
 export const mouths = {
@@ -40,6 +42,7 @@ export const mouths = {
   flat: line("M0-1v4M-9 9q9-6 18 0", INK, 3.6),
   munch: `${line("M0-1v4", INK, 3.6)}<g class="chew">${line("M-9 6q4 5 9 0q5 5 9 0", INK, 3.6)}</g>`,
   drool: `${lip}<path d="M10 7q7 8 4 14q-4 5-7 0q-1-6 3-14z" fill="#bfe6ef"/>`,
+  yawn: `${oval(0, 17, 13.5, 16, INK)}${oval(0, 25.5, 8.5, 6.5, "#cf8cf5")}`,
   bleat: `<path d="M-17 2q17 6 34 0q1 30-17 30t-17-30z" fill="${INK}"/><path d="M-10 24q10-12 20 0q-3 8-10 8t-10-8z" fill="#cf8cf5"/>`,
 };
 const cheeks = (k: number) =>
@@ -70,13 +73,18 @@ export const MOODS = {
   dizzy: [eyes.dizzy, "o", 1],
   bliss: [eyes.happy, "smile", 2],
   nibbling: [eyes.shut, "munch", 1],
+  yawning: [eyes.yawn, "yawn", 1],
 } satisfies Record<string, Face>;
 
 export type Mood = keyof typeof MOODS;
 
 export const face = (m: Mood) => {
   const [e, mo, b] = MOODS[m];
-  return use("patch") + use("patch", 0, 0, 0, -1, 1) + e() + cheeks(b) + nose + mouths[mo];
+  return part(
+    "face",
+    use("patch") + use("patch", 0, 0, 0, -1, 1) + part("eyes", e()) + cheeks(b) + nose + part("mouth", mouths[mo]),
+  );
 };
-export const headOf = (mood: Mood, hat = "") =>
-  use("ear", -66, -80) + use("ear", 66, -80, 0, -1, 1) + use("head") + face(mood) + hat;
+export const ears = part("ear ear-l", use("ear", -66, -80)) + part("ear ear-r", use("ear", 66, -80, 0, -1, 1));
+
+export const headOf = (mood: Mood, hat = "") => part("head", ears + use("head") + face(mood) + part("hat", hat));

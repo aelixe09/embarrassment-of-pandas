@@ -31,17 +31,17 @@ describe("drawings match the archive", () => {
   it("shared parts", () => same(PARTS, archive.PARTS));
 
   it("offers the same moods, hats, snacks and arms", () => {
-    expect(keys(MOODS)).toEqual(keys(archive.MOODS));
+    expect(keys(MOODS)).toEqual([...keys(archive.MOODS), "yawning"]);
     expect(keys(HATS)).toEqual(keys(archive.HATS));
     expect(keys(HOLDS)).toEqual(keys(archive.HOLDS));
-    expect(ARMS).toEqual(archive.ARMS);
+    expect(ARMS).toMatchObject(archive.ARMS);
   });
 
-  it.each(keys(MOODS) as Mood[])("mood: %s", (mood) => {
+  it.each(keys(archive.MOODS) as Mood[])("mood: %s", (mood) => {
     same(headOf(mood), archive.headOf(mood));
     same(walk(mood), archive.walk(mood));
     same(climb(mood), archive.climb(mood).replace('<g class="cane"/>', ""));
-    for (const arm of keys(ARMS) as Arm[]) same(sit({ mood, arm }), archive.sit({ mood, arm }));
+    for (const arm of keys(archive.ARMS) as Arm[]) same(sit({ mood, arm }), archive.sit({ mood, arm }));
   });
 
   it.each(keys(HATS) as Hat[])("hat: %s", (hat) => {

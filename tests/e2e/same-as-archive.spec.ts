@@ -39,7 +39,22 @@ const boxes = (page: Page) =>
     SECTIONS,
   );
 
-const photo = async (page: Page) => PNG.sync.read(await page.screenshot({ fullPage: true, animations: "disabled" }));
+/** The whole page, one screen at a time: drawings that are off screen aren't drawn. */
+async function photo(page: Page) {
+  const size = page.viewportSize() ?? { width: 0, height: 0 };
+  const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+  const whole = new PNG({ width: size.width, height: tall });
+  for (let y = 0; y < tall; y += size.height) {
+    const top = await page.evaluate(async (y) => {
+      scrollTo({ top: y, behavior: "instant" });
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      return scrollY;
+    }, y);
+    const screen = PNG.sync.read(await page.screenshot({ animations: "disabled" }));
+    PNG.bitblt(screen, whole, 0, 0, size.width, size.height, 0, Math.round(top));
+  }
+  return whole;
+}
 
 for (const { name, width, height, colorScheme } of VISITS)
   test(`looks like the archive: ${name}`, async ({ browser }, info) => {
