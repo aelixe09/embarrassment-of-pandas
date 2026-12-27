@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "embarrassment-of-pandas",
+  // The same as the Worker's name in the Cloudflare dashboard. Rename it there too.
+  "name": "pandas",
   "compatibility_date": "2026-12-01",
   // Static files only: no Worker code runs, so requests are free and unlimited.
   "send_metrics": false,
